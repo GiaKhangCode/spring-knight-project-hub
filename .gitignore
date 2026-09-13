@@ -1,0 +1,6 @@
+# Bỏ qua các file zip nặng (gây lỗi vượt quá 100MB của GitHub)
+*.zip
+tools/img-processing/*.zip
+
+# PNG goc cua animation hero (nang ~114MB), chi giu o may; khong dua len git
+public/assets/frames/*.png

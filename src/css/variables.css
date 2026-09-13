@@ -1,0 +1,10 @@
+:root {
+    /* Color Palette */
+    --color-primary: #ff7eb3;
+    --color-text-dark: #1a1a2e;
+    --color-text-light: #fff0f5; 
+    
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}

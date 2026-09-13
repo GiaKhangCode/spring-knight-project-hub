@@ -1,0 +1,9 @@
+{
+  "name": "spring-knight-project-hub",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "frames": "python tools/img-processing/frames_to_webp.py"
+  }
+}

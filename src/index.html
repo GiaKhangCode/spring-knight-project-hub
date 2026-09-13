@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Hub | Nhóm Kỵ Sĩ Mùa Xuân</title>
+    <meta name="description" content="Tổng hợp các dự án của nhóm Kỵ Sĩ Mùa Xuân: UIT-SQL (học và kiểm tra truy vấn cơ sở dữ liệu) và iSQL (tổ chức thực hành, thi và chấm điểm SQL cho giảng viên và sinh viên UIT)." />
+    <meta name="theme-color" content="#0b0b14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Project Hub | Nhóm Kỵ Sĩ Mùa Xuân" />
+    <meta property="og:description" content="Các dự án của nhóm Kỵ Sĩ Mùa Xuân." />
+    <meta property="og:locale" content="vi_VN" />
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preload" as="image" href="../public/assets/frames/frame-001.webp" type="image/webp" />
+    <link rel="modulepreload" href="js/main.js" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#section-projects">Bỏ qua tới danh sách dự án</a>
+    <!-- Loading Screen -->
+    <div id="loading-screen" role="status" aria-live="polite">
+      <div class="loader-content">
+        <div class="spinner"></div>
+        <div id="loading-text">Đang lật trang sách... 0%</div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <ul>
+        <li><a href="#section-home">Trang chủ</a></li>
+        <li><a href="#section-projects">Dự án</a></li>
+        <li><a href="#section-about">Về chúng tôi</a></li>
+      </ul>
+    </nav>
+
+    <!-- Background Canvas for Scrollytelling -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Foreground Canvas for Particles (Cherry Blossoms) -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Scrim tạo độ tương phản cho văn bản đọc -->
+    <div class="scrim-overlay" aria-hidden="true"></div>
+
+    <!-- Scroll Container -->
+    <main class="scroll-container">
+      <!-- Section 1: Home (0 - 30%) -->
+      <section class="scroll-section" id="section-home">
+        <div class="story-block fade-element">
+          <h1>Kỵ Sĩ Mùa Xuân</h1>
+          <div class="scroll-indicator">
+            <span>Cuộn để khám phá</span>
+            <div class="chevron"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Projects (35 - 70%) -->
+      <section class="scroll-section" id="section-projects">
+        <div class="story-block fade-element">
+          <h2>Dấu ấn phiêu lưu</h2>
+          <div class="projects-list">
+            <div class="project-entry">
+              <div class="project-image">
+                <img
+                  src="assets/uit-sql/mockup-lam-bai-sql.webp"
+                  alt="Giao diện không gian làm bài SQL của UIT-SQL: đề bài, trình soạn truy vấn và kết quả"
+                  loading="lazy"
+                  width="965"
+                  height="688"
+                />
+              </div>
+              <h3>UIT-SQL</h3>
+              <p>Hệ thống học tập và kiểm tra ngôn ngữ truy vấn cơ sở dữ liệu.</p>
+              <a href="projects/uit-sql.html" class="case-study-link"
+                >Khám phá chi tiết ↗</a
+              >
+            </div>
+            <div class="project-entry">
+              <div class="project-image" role="img" aria-label="Ảnh minh họa sẽ được bổ sung"></div>
+              <h3>iSQL</h3>
+              <p>Nền tảng tổ chức thực hành, thi và chấm điểm SQL cho giảng viên và sinh viên UIT.</p>
+              <a href="projects/isql.html" class="case-study-link"
+                >Khám phá chi tiết ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: About Us (75 - 100%) -->
+      <section class="scroll-section" id="section-about">
+        <div class="story-block fade-element">
+          <h2>Hội kỵ sĩ</h2>
+          <div class="team-grid">
+            <!-- Thành viên 1 -->
+            <div class="team-member">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3 class="member-name">Trần Huỳnh Gia Khang</h3>
+              <p class="member-role">
+                Project Manager / DevOps. Quản lý dự án, thiết kế hệ thống, lập trình Back-end và triển khai.
+              </p>
+            </div>
+            <!-- Thành viên 2 -->
+            <div class="team-member">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3 class="member-name">Bành Xuân Phúc</h3>
+              <p class="member-role">
+                Backend Developer. Lập trình Back-end, triển khai hệ thống.
+              </p>
+            </div>
+            <!-- Thành viên 3 -->
+            <div class="team-member">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3 class="member-name">Lâm Nguyên Phát</h3>
+              <p class="member-role">
+                Backend Developer. Lập trình Back-end, triển khai hệ thống.
+              </p>
+            </div>
+            <!-- Thành viên 4 -->
+            <div class="team-member">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3 class="member-name">Lê Quốc Kiệt</h3>
+              <p class="member-role">
+                Backend Developer. Lập trình Back-end, viết báo cáo.
+              </p>
+            </div>
+            <!-- Thành viên 5 -->
+            <div class="team-member">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3 class="member-name">Lai Mộc Huy</h3>
+              <p class="member-role">
+                Frontend Developer. Thiết kế UI/UX và lập trình giao diện.
+              </p>
+            </div>
+            <!-- Thành viên 6 -->
+            <div class="team-member">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3 class="member-name">Sơn Nguyễn Kỳ Duyên</h3>
+              <p class="member-role">
+                Business Analyst. Phân tích nghiệp vụ, xác định vấn đề và yêu cầu.
+              </p>
+            </div>
+            <!-- Thành viên 7 -->
+            <div class="team-member">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3 class="member-name">Nguyễn Thành Đức</h3>
+              <p class="member-role">
+                Business Analyst. Phân tích nghiệp vụ, xác định yêu cầu.
+              </p>
+            </div>
+            <!-- Thành viên 8 -->
+            <div class="team-member">
+              <div class="member-photo" aria-hidden="true"></div>
+              <h3 class="member-name">Huỳnh Đức Dũng</h3>
+              <p class="member-role">
+                Tester. Kiểm thử và rà soát chất lượng.
+              </p>
+            </div>
+          </div>
+
+          <a href="#" class="cta-link cta-link--spaced"
+            >Đồng hành cùng chúng tôi</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

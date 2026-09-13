@@ -1,0 +1,71 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem; /* chừa chỗ cho thanh điều hướng cố định */
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+body {
+    background-color: #0b0b14; /* Deep dark base */
+    font-family: var(--font-body);
+    color: var(--color-text-light);
+    overflow-x: hidden;
+}
+
+/* Typography Base */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+}
+
+h1 {
+    font-size: 5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-shadow: 0 4px 25px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0,0,0,0.5);
+}
+
+h2 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: rgba(255, 240, 245, 0.85);
+}
+
+/* Responsive Root Scaling (Fluid Typography & Spacing) */
+@media (max-width: 1536px) { html { font-size: 96.875%; } /* 15.5px */ }
+@media (max-width: 1440px) { html { font-size: 93.75%; } /* 15px */ }
+@media (max-width: 1280px) { html { font-size: 87.5%; } /* 14px */ }
+@media (max-width: 1080px) { html { font-size: 81.25%; } /* 13px */ }
+@media (max-width: 960px) { html { font-size: 75%; } /* 12px */ }
+@media (max-width: 760px) { html { font-size: 68.75%; } /* 11px */ }
+@media (max-width: 640px) { html { font-size: 62.5%; } /* 10px */ }
+
+@media (max-width: 760px) {
+    h1 { white-space: normal; }
+}

@@ -1,0 +1,422 @@
+/* Loading Screen */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: #0b0b14;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition:
+    opacity 1s ease-out,
+    visibility 1s ease-out;
+}
+#loading-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+html:not(.js) #loading-screen {
+  display: none;
+}
+.loader-content {
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--color-text-light);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px auto;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#loading-text {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+/* Canvas Layers */
+#hero-canvas,
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+#hero-canvas {
+  z-index: 1;
+}
+#particle-canvas {
+  z-index: 2;
+}
+
+/* Scrim (Gradient for contrast) */
+.scrim-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 3;
+  pointer-events: none;
+  /* Gradient che phủ từ 20% màn hình đổ về lề phải để chữ dễ đọc */
+  background: linear-gradient(
+    to right,
+    transparent 10%,
+    rgba(11, 11, 20, 0.6) 70%,
+    rgba(11, 11, 20, 0.9) 100%
+  );
+}
+
+/* Scroll Container */
+.scroll-container {
+  position: relative;
+  z-index: 4;
+  padding-bottom: 50vh;
+}
+
+/* Navigation */
+.main-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 40px 0 2.5rem;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* Let clicks pass through empty areas */
+  /* Nền mờ để chữ cuộn qua phía dưới không đè lên menu */
+  background: linear-gradient(to bottom, rgba(11, 11, 20, 0.85) 0%, rgba(11, 11, 20, 0.6) 55%, transparent 100%);
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+  pointer-events: auto; /* Re-enable clicks for links */
+}
+
+.main-nav a {
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.95;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.6);
+  transition:
+    opacity 0.4s ease,
+    color 0.4s ease,
+    text-shadow 0.4s ease;
+}
+
+.main-nav a:hover {
+  opacity: 1;
+  color: var(--color-primary);
+  text-shadow:
+    0 4px 15px rgba(255, 126, 179, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Sections */
+.scroll-section {
+  min-height: 100vh;
+  margin-bottom: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10% 0 0;
+}
+
+#section-home {
+  margin-top: 0;
+  min-height: 100vh;
+  justify-content: center;
+  padding: 0;
+}
+
+#section-home .story-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Story Block (Không hộp, Không viền) */
+.story-block {
+  max-width: 500px; /* Hạn chế chiều dài dòng (< 80 ký tự) theo luật */
+  padding: 2rem 0;
+}
+
+/* Smooth Fade In (Không trượt) */
+.js .fade-element {
+  opacity: 0;
+  transition: opacity 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.js .fade-element.is-visible {
+  opacity: 1;
+}
+
+/* Content Specifics */
+.subtitle {
+  font-size: 1.35rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--color-primary);
+  margin-bottom: 4rem;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  margin-top: 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  color: rgba(255, 240, 245, 0.5);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.chevron {
+  width: 14px;
+  height: 14px;
+  border-right: 1px solid rgba(255, 240, 245, 0.5);
+  border-bottom: 1px solid rgba(255, 240, 245, 0.5);
+  transform: rotate(45deg);
+}
+
+/* Projects */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  margin-top: 4rem;
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Tỷ lệ màn hình chuẩn cho preview dự án */
+  background-color: rgba(255, 255, 255, 0.03); /* Màu nền placeholder */
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.project-entry:hover .project-image img {
+  opacity: 1;
+  transform: scale(1.02); /* Hiệu ứng zoom nhẹ khi hover */
+}
+
+.project-entry p {
+  margin-bottom: 0;
+}
+
+.case-study-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-style: italic;
+  border-bottom: 1px solid rgba(255, 126, 179, 0.4);
+  padding-bottom: 2px;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.case-study-link:hover {
+  opacity: 0.8;
+  border-color: var(--color-primary);
+}
+
+/* About Section Specifics */
+#section-about .story-block {
+  max-width: 650px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem 2.5rem;
+  margin: 3rem 0;
+}
+
+.team-member {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.member-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: opacity 0.4s ease;
+}
+
+.team-member:hover .member-photo img {
+  opacity: 1;
+}
+
+.member-name {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.member-role {
+  font-size: 0.95rem;
+  color: rgba(255, 240, 245, 0.85);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Refined Link (Inline Call to Action) */
+.cta-link {
+  display: inline-block;
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-style: italic;
+  border-bottom: 1px solid rgba(255, 240, 245, 0.3);
+  padding-bottom: 4px;
+  transition:
+    border-color 0.4s ease,
+    color 0.4s ease;
+}
+
+.cta-link:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.cta-link--spaced {
+  margin-top: 2rem;
+}
+
+/* Accessibility */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10000;
+  padding: 0.6rem 1rem;
+  background: var(--color-text-light);
+  color: var(--color-text-dark);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .fade-element {
+    opacity: 1;
+    transition: none;
+  }
+  .spinner {
+    animation: none;
+  }
+  .project-entry:hover .project-image img {
+    transform: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  /* Đổi hướng Scrim cho tablet/mobile */
+  .scrim-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(11, 11, 20, 0.95) 0%,
+      transparent 60%
+    );
+  }
+  .scroll-section {
+    justify-content: center;
+    align-items: flex-end; /* Đẩy xuống dưới Kỵ sĩ */
+    padding: 0 5% 15% 5%;
+  }
+  #section-home {
+    margin-top: 30vh;
+  }
+  .story-block {
+    text-align: center;
+  }
+  .scroll-indicator {
+    align-items: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  h1 {
+    font-size: 3.5rem;
+  }
+  h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-nav {
+    padding-top: 20px;
+  }
+  .main-nav ul {
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .main-nav a {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+  .scroll-section {
+    padding-left: 5%;
+  }
+}

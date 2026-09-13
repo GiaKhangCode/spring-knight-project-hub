@@ -1,0 +1,278 @@
+/* Custom CSS for Project Case Studies */
+.project-page {
+  background-color: #0b0b14;
+  color: var(--color-text-light);
+  overflow-y: auto;
+  font-family: var(--font-body);
+}
+
+.project-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.5rem 2rem;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(11, 11, 20, 0.95) 0%, transparent 100%);
+}
+
+.back-link {
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+.back-link:hover { opacity: 1; color: var(--color-primary); }
+
+.project-hero {
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  background: radial-gradient(circle at center, rgba(255, 126, 179, 0.05) 0%, transparent 60%);
+}
+
+.project-hero h1 {
+  font-size: 4.5rem;
+  margin-bottom: 1rem;
+  white-space: nowrap;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.project-hero p {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  font-style: italic;
+  font-family: var(--font-heading);
+}
+
+.project-content-grid {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 5rem;
+  max-width: 1200px;
+  margin: 5rem auto;
+  padding: 0 2rem;
+}
+
+.project-meta {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+}
+
+.meta-group {
+  margin-bottom: 2.5rem;
+}
+
+.meta-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255, 240, 245, 0.7);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.meta-value {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.meta-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.meta-link:hover {
+  border-color: var(--color-primary);
+}
+
+.project-body section {
+  margin-bottom: 6rem;
+}
+
+.project-body h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--color-text-light);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 1rem;
+}
+
+.project-body h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  margin-top: 3rem;
+  color: var(--color-primary);
+}
+
+.project-body p {
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+  max-width: 800px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Minimalist Tables for Editorial Design */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+th, td {
+  padding: 1.25rem 1rem 1.25rem 0;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 240, 245, 0.1);
+  vertical-align: top;
+}
+
+th {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--color-text-light);
+  width: 25%;
+}
+
+td {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 240, 245, 0.8);
+}
+
+@media (max-width: 900px) {
+  .project-content-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .project-meta {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+@media (max-width: 760px) {
+  .project-body section { overflow-x: auto; }
+  table { min-width: 520px; }
+}
+@media (max-width: 600px) {
+  .project-meta { grid-template-columns: 1fr; }
+  .project-hero h1 { font-size: 3rem; white-space: normal; }
+}
+
+/* ---- Bổ sung cho trang chi tiết dự án (UIT-SQL) ---- */
+.project-body h4 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.2rem;
+  margin: 1.5rem 0 0.75rem;
+  color: var(--color-text-light);
+}
+
+.plain-list,
+.step-list {
+  max-width: 800px;
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+  line-height: 1.8;
+}
+.plain-list li,
+.step-list li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+.plain-list li,
+.step-list li { color: rgba(255, 240, 245, 0.85); font-weight: 400; }
+.plain-list li::marker { color: var(--color-primary); }
+.step-list li::marker { color: var(--color-primary); font-family: var(--font-heading); }
+.plain-list strong { color: var(--color-text-light); font-weight: 500; }
+
+.project-body code {
+  font-size: 0.9em;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  background: rgba(255, 240, 245, 0.08);
+}
+
+.meta-toc { margin-bottom: 0; }
+.meta-toc .meta-link { display: inline-block; margin-bottom: 0.35rem; font-size: 0.9rem; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+}
+.info-card {
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 240, 245, 0.1);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.info-card h4 { margin-top: 0; color: var(--color-primary); }
+.info-card p { margin: 0; font-size: 0.95rem; line-height: 1.7; }
+
+/* Bảng khoá-giá trị và bảng dữ liệu nhiều cột */
+.kv-table th { width: 30%; }
+.kv-table th,
+.kv-table td { font-size: 1rem; }
+.data-table th:first-child { width: 18%; }
+.data-table th { width: auto; }
+
+/* Hình sơ đồ và mockup */
+.doc-figure { margin: 2rem 0; }
+.doc-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 240, 245, 0.12);
+  background: #fff;
+}
+.doc-figure a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+.doc-figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: rgba(255, 240, 245, 0.6);
+}
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 2rem;
+  margin: 2rem 0;
+}
+.figure-grid .doc-figure { margin: 0; }
+.project-body > section > .doc-figure:first-of-type { max-width: 420px; }
+
+@media (max-width: 900px) {
+  .meta-toc { display: none; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .figure-grid { grid-template-columns: 1fr; }
+  .kv-table { min-width: 0; }
+}
+
+/* Hero có ảnh nền (ảnh kỵ sĩ từ bộ frame của trang chủ) phủ lớp tối để chữ dễ đọc */
+.project-hero.hero-art {
+  background:
+    radial-gradient(ellipse at center, rgba(11, 11, 20, 0.82) 0%, rgba(11, 11, 20, 0.55) 55%, rgba(11, 11, 20, 0.35) 100%),
+    linear-gradient(to bottom, rgba(11, 11, 20, 0.55) 0%, rgba(11, 11, 20, 0.15) 40%, rgba(11, 11, 20, 0.95) 100%),
+    url('../../public/assets/frames/frame-097.webp') center 40% / cover no-repeat;
+}
