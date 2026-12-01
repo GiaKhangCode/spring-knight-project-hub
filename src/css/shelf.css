@@ -1,0 +1,241 @@
+/* Kệ sách: mỗi dự án là một cuốn, rê chuột thì sách xoay ra khoe bìa */
+.shelf {
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+.shelf__row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 460px;
+  padding: 0 1rem;
+  list-style: none;
+}
+.shelf__row li {
+  position: relative;
+  flex: none;
+  text-align: center;
+}
+.shelf__row li:has(.tome:hover),
+.shelf__row li:has(.tome:focus-visible) {
+  z-index: 5;
+}
+
+/* Tấm gỗ và bóng đổ lên tường */
+.shelf__plank {
+  height: 26px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(92deg, transparent 0 38px, rgba(60, 30, 10, 0.12) 38px 40px, transparent 40px 97px),
+    linear-gradient(to bottom, #b98258 0 7px, #8d5a38 7px, #6f432a);
+  box-shadow: 0 18px 24px -14px rgba(50, 25, 10, 0.55);
+}
+.shelf__hint {
+  margin-top: 2.5rem;
+}
+
+/* Một cuốn sách có tên */
+.tome {
+  --s: 86px;  /* bề dày gáy */
+  --c: 270px; /* bề rộng bìa */
+  display: block;
+  width: var(--s);
+  height: 390px;
+  perspective: 1600px;
+  color: #fff;
+  text-decoration: none;
+}
+.tome:hover {
+  color: #fff;
+}
+.tome:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 6px;
+}
+.tome__vol {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 100% 100%;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tome:hover .tome__vol,
+.tome:focus-visible .tome__vol {
+  transform: translate(calc((var(--s) + var(--c)) / -2), -26px) rotateY(-90deg);
+}
+.tome__spine,
+.tome__front {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--cloth);
+  backface-visibility: hidden;
+}
+.tome__spine {
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.25rem 0;
+  border-radius: 5px 5px 2px 2px;
+  box-shadow:
+    inset 8px 0 12px -6px rgba(255, 255, 255, 0.3),
+    inset -10px 0 14px -8px rgba(0, 0, 0, 0.55);
+}
+/* Hai đường chỉ vàng trên gáy */
+.tome__spine::before,
+.tome__spine::after {
+  content: '';
+  width: 100%;
+  height: 8px;
+  border-block: 2px solid var(--color-gold);
+}
+.tome__spine b {
+  writing-mode: vertical-rl;
+  font-size: 1.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.tome__front {
+  left: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: var(--c);
+  padding: 1.25rem;
+  border-radius: 2px 8px 8px 2px;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  box-shadow:
+    inset 0 0 0 8px var(--cloth),
+    inset 0 0 0 10px var(--color-gold),
+    inset 16px 0 14px -10px rgba(0, 0, 0, 0.45);
+}
+.tome__front b {
+  margin-top: 0.5rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.tome__art {
+  flex: 1;
+  min-height: 0;
+  border: 2px solid var(--color-gold);
+  border-radius: 120px 120px 4px 4px; /* khung vòm như cửa lâu đài */
+  background: var(--art) center / cover no-repeat;
+}
+.tome__front small {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.tome__front i {
+  font-style: normal;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tome--uit {
+  --cloth: #a83a63;
+  --art: url('../../public/assets/frames/frame-041.webp');
+}
+.tome--isql {
+  --cloth: #1d2f57;
+  --art: url('../../public/assets/frames/frame-097.webp');
+}
+.tome--team {
+  --cloth: #2f6b5e;
+  --art: url('../../public/assets/frames/frame-070.webp');
+  --s: 66px;
+  height: 350px;
+}
+.tome--team .tome__spine b {
+  font-size: 1.375rem;
+}
+
+/* Đang mở sách: bìa phóng lớn trước khi chuyển trang */
+.tome.is-opening .tome__vol {
+  transform: translate(calc((var(--s) + var(--c)) / -2), -60px) rotateY(-90deg) scale(1.2);
+}
+.tome.is-opening {
+  animation: tome-open 0.55s ease-in forwards;
+}
+@keyframes tome-open {
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Sách phụ và đồ trang trí */
+.filler {
+  width: var(--w);
+  height: var(--h);
+  border-radius: 4px 4px 1px 1px;
+  background:
+    linear-gradient(to bottom, transparent 14%, rgba(255, 250, 246, 0.55) 14% 16%, transparent 16% 82%, rgba(255, 250, 246, 0.55) 82% 84%, transparent 84%),
+    var(--cloth);
+  box-shadow: inset -8px 0 10px -6px rgba(0, 0, 0, 0.45);
+}
+.filler--lean {
+  margin-left: 26px;
+  transform-origin: 0 100%;
+  transform: rotate(-11deg);
+}
+.decor {
+  align-self: flex-end;
+  display: block;
+  margin: 0 1.25rem;
+}
+
+/* Màn hình nhỏ hoặc cảm ứng: không có rê chuột nên bày bìa sách ra sẵn */
+@media (max-width: 860px), (hover: none) {
+  .shelf__row {
+    flex-wrap: wrap;
+    gap: 2rem;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .shelf__row .shelf__filler {
+    display: none;
+  }
+  .tome,
+  .tome--team {
+    width: var(--c);
+    --c: 250px;
+    height: 370px;
+    perspective: none;
+  }
+  .tome__vol,
+  .tome:hover .tome__vol,
+  .tome:focus-visible .tome__vol,
+  .tome.is-opening .tome__vol {
+    transform: none;
+    transform-style: flat;
+  }
+  .tome__spine {
+    display: none;
+  }
+  .tome__front {
+    left: 0;
+    transform: none;
+  }
+  .shelf__hint {
+    display: none;
+  }
+  .shelf__plank {
+    margin-top: -2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tome__vol {
+    transition: none;
+  }
+}

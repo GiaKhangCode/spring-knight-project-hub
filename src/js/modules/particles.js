@@ -43,8 +43,8 @@ export const initParticleSystem = (canvas, { count = 40 } = {}) => {
     let rafId = null;
 
     const resize = () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
         particles.forEach((p) => {
             p.canvasWidth = canvas.width;
             p.canvasHeight = canvas.height;

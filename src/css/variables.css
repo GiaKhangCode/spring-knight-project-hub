@@ -1,10 +1,16 @@
 :root {
-    /* Color Palette */
-    --color-primary: #ff7eb3;
-    --color-text-dark: #1a1a2e;
-    --color-text-light: #fff0f5; 
-    
-    /* Typography */
-    --font-heading: 'Playfair Display', serif;
-    --font-body: 'Inter', sans-serif;
+    /* Giấy, mực xanh theo giáp hiệp sĩ, hồng đậm cho liên kết */
+    --color-paper: #fffaf6;
+    --color-paper-shade: #f8eeee;
+    --color-ink: #1d2f57;
+    --color-muted: #46557a;
+    --color-accent: #a83a63;
+    --color-gold: #b8923f;   /* chỉ trang trí, không dùng cho chữ */
+    --color-rule: #dccfcc;
+
+    /* Một họ chữ cho cả "cuốn sách" */
+    --font-book: 'Alegreya', Georgia, serif;
+
+    --page-width: 1100px;
+    --gutter: clamp(1.5rem, 6vw, 4rem);
 }

@@ -5,178 +5,152 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project Hub | Nhóm Kỵ Sĩ Mùa Xuân</title>
     <meta name="description" content="Tổng hợp các dự án của nhóm Kỵ Sĩ Mùa Xuân: UIT-SQL (học và kiểm tra truy vấn cơ sở dữ liệu) và iSQL (tổ chức thực hành, thi và chấm điểm SQL cho giảng viên và sinh viên UIT)." />
-    <meta name="theme-color" content="#0b0b14" />
+    <meta name="theme-color" content="#fffaf6" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Project Hub | Nhóm Kỵ Sĩ Mùa Xuân" />
     <meta property="og:description" content="Các dự án của nhóm Kỵ Sĩ Mùa Xuân." />
     <meta property="og:locale" content="vi_VN" />
     <script>document.documentElement.classList.add("js");</script>
-    <link rel="preload" as="image" href="../public/assets/frames/frame-001.webp" type="image/webp" />
+    <link rel="preload" as="image" href="../public/assets/frames/frame-041.webp" type="image/webp" />
     <link rel="modulepreload" href="js/main.js" />
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <!-- CSS -->
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/shelf.css" />
   </head>
   <body>
     <a class="skip-link" href="#section-projects">Bỏ qua tới danh sách dự án</a>
     <!-- Loading Screen -->
     <div id="loading-screen" role="status" aria-live="polite">
-      <div class="loader-content">
-        <div class="spinner"></div>
-        <div id="loading-text">Đang lật trang sách... 0%</div>
-      </div>
+      <div id="loading-text">Đang lật trang sách... 0%</div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="main-nav" aria-label="Điều hướng chính">
-      <ul>
-        <li><a href="#section-home">Trang chủ</a></li>
-        <li><a href="#section-projects">Dự án</a></li>
-        <li><a href="#section-about">Về chúng tôi</a></li>
-      </ul>
-    </nav>
+    <main>
+      <!-- Trang bìa: cuộn để hiệp sĩ di chuyển -->
+      <section class="hero" id="section-home">
+        <div class="hero__stage">
+          <div class="hero__art" aria-hidden="true">
+            <canvas id="hero-canvas"></canvas>
+            <canvas id="particle-canvas"></canvas>
+          </div>
 
-    <!-- Background Canvas for Scrollytelling -->
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+          <!-- Mảng giấy có mép loang, đè liền lên tranh -->
+          <svg class="paper paper--side" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <filter id="deckle" x="-30%" y="-10%" width="160%" height="120%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.09 0.06" numOctaves="4" seed="7" />
+                <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+            <g filter="url(#deckle)">
+              <path class="paper__halo" d="M24 -10 C10 18 17 38 12 58 C6 76 17 92 13 110 L120 110 L120 -10 Z" />
+              <path class="paper__sheet" d="M32 -10 C18 18 25 38 20 58 C15 76 26 92 22 110 L120 110 L120 -10 Z" />
+            </g>
+          </svg>
 
-    <!-- Foreground Canvas for Particles (Cherry Blossoms) -->
-    <canvas id="particle-canvas" aria-hidden="true"></canvas>
-
-    <!-- Scrim tạo độ tương phản cho văn bản đọc -->
-    <div class="scrim-overlay" aria-hidden="true"></div>
-
-    <!-- Scroll Container -->
-    <main class="scroll-container">
-      <!-- Section 1: Home (0 - 30%) -->
-      <section class="scroll-section" id="section-home">
-        <div class="story-block fade-element">
-          <h1>Kỵ Sĩ Mùa Xuân</h1>
-          <div class="scroll-indicator">
-            <span>Cuộn để khám phá</span>
-            <div class="chevron"></div>
+          <div class="cover-text">
+            <h1>Kỵ Sĩ <br />Mùa Xuân</h1>
+            <p>Chuyến phiêu lưu bắt đầu từ một câu SELECT.</p>
+            <nav aria-label="Mục lục">
+              <ul class="contents">
+                <li><a href="#section-projects">Dự án của nhóm</a></li>
+                <li><a href="projects/hoi-ky-si.html">Hội kỵ sĩ</a></li>
+              </ul>
+            </nav>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Projects (35 - 70%) -->
-      <section class="scroll-section" id="section-projects">
-        <div class="story-block fade-element">
-          <h2>Dấu ấn phiêu lưu</h2>
-          <div class="projects-list">
-            <div class="project-entry">
-              <div class="project-image">
-                <img
-                  src="assets/uit-sql/mockup-lam-bai-sql.webp"
-                  alt="Giao diện không gian làm bài SQL của UIT-SQL: đề bài, trình soạn truy vấn và kết quả"
-                  loading="lazy"
-                  width="965"
-                  height="688"
-                />
-              </div>
-              <h3>UIT-SQL</h3>
-              <p>Hệ thống học tập và kiểm tra ngôn ngữ truy vấn cơ sở dữ liệu.</p>
-              <a href="projects/uit-sql.html" class="case-study-link"
-                >Khám phá chi tiết ↗</a
-              >
-            </div>
-            <div class="project-entry">
-              <div class="project-image" role="img" aria-label="Ảnh minh họa sẽ được bổ sung"></div>
-              <h3>iSQL</h3>
-              <p>Nền tảng tổ chức thực hành, thi và chấm điểm SQL cho giảng viên và sinh viên UIT.</p>
-              <a href="projects/isql.html" class="case-study-link"
-                >Khám phá chi tiết ↗</a
-              >
-            </div>
+      <!-- Kệ sách -->
+      <section class="leaf" id="section-projects">
+        <svg class="leaf__edge" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="deckle-top" x="-5%" y="-60%" width="110%" height="220%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.025 0.08" numOctaves="4" seed="3" />
+              <feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+          <path filter="url(#deckle-top)" d="M-30 34 C200 18 380 44 620 30 C860 16 1020 42 1230 26 L1230 80 L-30 80 Z" />
+        </svg>
+        <div class="spread">
+          <header class="opening">
+            <h2>Kệ sách của nhóm</h2>
+            <p>Mỗi dự án là một cuốn. Chọn một cuốn để mở ra đọc.</p>
+          </header>
+          <div class="shelf">
+            <ul class="shelf__row">
+            <li class="shelf__filler" aria-hidden="true"><svg class="decor" width="124" height="230" viewBox="0 0 124 230"><path d="M62 175 C60 130 40 100 30 42 M62 165 C66 110 66 60 62 18 M63 150 C76 110 90 80 92 46 M62 130 L48 70 M70 125 L106 20 M52 110 L20 84 M74 120 L80 82" fill="none" stroke="#7a4a35" stroke-width="3" stroke-linecap="round"/><g fill="#f2a7c3"><g transform="translate(30 42) scale(1.2)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(62 18) scale(1)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(92 46) scale(1.3)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(48 70) scale(0.9)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(80 82) scale(0.8)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(20 84) scale(0.7)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(106 20) scale(0.7)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g></g><path d="M44 168 H80 L76 180 C96 192 98 214 84 230 H40 C26 214 28 192 48 180 Z" fill="#2f5597"/><path d="M34 202 H90" stroke="#b8923f" stroke-width="3"/></svg></li>
+            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:34px;--h:300px;--cloth:#c98b6b"></div></li>
+            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:48px;--h:335px;--cloth:#6d5a8c"></div></li>
+            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:28px;--h:270px;--cloth:#d4a94f"></div></li>
+            <li>
+              <a class="tome tome--uit" href="projects/uit-sql.html" aria-label="UIT-SQL: Luyện tập và kiểm tra truy vấn, chấm tự động.">
+                <span class="tome__vol" aria-hidden="true">
+                  <span class="tome__spine"><b>UIT-SQL</b></span>
+                  <span class="tome__front">
+                    <b>UIT-SQL</b>
+                    <span class="tome__art"></span>
+                    <small>Luyện tập và kiểm tra truy vấn, chấm tự động.</small>
+                    <small><i>Mở sách</i></small>
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:40px;--h:315px;--cloth:#4d6b8f"></div></li>
+            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:26px;--h:285px;--cloth:#b65f6a"></div></li>
+            <li>
+              <a class="tome tome--isql" href="projects/isql.html" aria-label="iSQL: Tổ chức thực hành, thi và chấm điểm SQL cho UIT.">
+                <span class="tome__vol" aria-hidden="true">
+                  <span class="tome__spine"><b>iSQL</b></span>
+                  <span class="tome__front">
+                    <b>iSQL</b>
+                    <span class="tome__art"></span>
+                    <small>Tổ chức thực hành, thi và chấm điểm SQL cho UIT.</small>
+                    <small><i>Mở sách</i></small>
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:52px;--h:325px;--cloth:#7d8f5a"></div></li>
+            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:30px;--h:295px;--cloth:#8c5a44"></div></li>
+            <li>
+              <a class="tome tome--team" href="projects/hoi-ky-si.html" aria-label="Hội kỵ sĩ: Tám người viết nên hai cuốn sách này.">
+                <span class="tome__vol" aria-hidden="true">
+                  <span class="tome__spine"><b>Hội kỵ sĩ</b></span>
+                  <span class="tome__front">
+                    <b>Hội kỵ sĩ</b>
+                    <span class="tome__art"></span>
+                    <small>Tám người viết nên hai cuốn sách này.</small>
+                    <small><i>Mở sách</i></small>
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li class="shelf__filler" aria-hidden="true"><div class="filler filler--lean" style="--w:32px;--h:260px;--cloth:#5b7f8c"></div></li>
+            <li class="shelf__filler" aria-hidden="true"><svg class="decor" width="112" height="140" viewBox="0 0 112 140"><path d="M6 6 H106 V62 C106 100 82 124 56 136 C30 124 6 100 6 62 Z" fill="#2f5597" stroke="#b8923f" stroke-width="6"/><text x="56" y="88" font-size="62" text-anchor="middle" fill="#f1d58f">&#x269C;&#xFE0E;</text></svg></li>
+            </ul>
+            <div class="shelf__plank" aria-hidden="true"></div>
+            <p class="shelf__hint opening">Rê chuột lên gáy sách để xem bìa.</p>
           </div>
-        </div>
-      </section>
-
-      <!-- Section 3: About Us (75 - 100%) -->
-      <section class="scroll-section" id="section-about">
-        <div class="story-block fade-element">
-          <h2>Hội kỵ sĩ</h2>
-          <div class="team-grid">
-            <!-- Thành viên 1 -->
-            <div class="team-member">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3 class="member-name">Trần Huỳnh Gia Khang</h3>
-              <p class="member-role">
-                Project Manager / DevOps. Quản lý dự án, thiết kế hệ thống, lập trình Back-end và triển khai.
-              </p>
-            </div>
-            <!-- Thành viên 2 -->
-            <div class="team-member">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3 class="member-name">Bành Xuân Phúc</h3>
-              <p class="member-role">
-                Backend Developer. Lập trình Back-end, triển khai hệ thống.
-              </p>
-            </div>
-            <!-- Thành viên 3 -->
-            <div class="team-member">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3 class="member-name">Lâm Nguyên Phát</h3>
-              <p class="member-role">
-                Backend Developer. Lập trình Back-end, triển khai hệ thống.
-              </p>
-            </div>
-            <!-- Thành viên 4 -->
-            <div class="team-member">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3 class="member-name">Lê Quốc Kiệt</h3>
-              <p class="member-role">
-                Backend Developer. Lập trình Back-end, viết báo cáo.
-              </p>
-            </div>
-            <!-- Thành viên 5 -->
-            <div class="team-member">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3 class="member-name">Lai Mộc Huy</h3>
-              <p class="member-role">
-                Frontend Developer. Thiết kế UI/UX và lập trình giao diện.
-              </p>
-            </div>
-            <!-- Thành viên 6 -->
-            <div class="team-member">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3 class="member-name">Sơn Nguyễn Kỳ Duyên</h3>
-              <p class="member-role">
-                Business Analyst. Phân tích nghiệp vụ, xác định vấn đề và yêu cầu.
-              </p>
-            </div>
-            <!-- Thành viên 7 -->
-            <div class="team-member">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3 class="member-name">Nguyễn Thành Đức</h3>
-              <p class="member-role">
-                Business Analyst. Phân tích nghiệp vụ, xác định yêu cầu.
-              </p>
-            </div>
-            <!-- Thành viên 8 -->
-            <div class="team-member">
-              <div class="member-photo" aria-hidden="true"></div>
-              <h3 class="member-name">Huỳnh Đức Dũng</h3>
-              <p class="member-role">
-                Tester. Kiểm thử và rà soát chất lượng.
-              </p>
-            </div>
-          </div>
-
-          <a href="#" class="cta-link cta-link--spaced"
-            >Đồng hành cùng chúng tôi</a
-          >
         </div>
       </section>
     </main>
 
+    <footer class="colophon">
+      <p>Nhóm Kỵ Sĩ Mùa Xuân, đồ án môn Phát triển ứng dụng web (IS207.R11), UIT.</p>
+      <p><a href="https://github.com/GiaKhangCode/SQL-UIT" target="_blank" rel="noopener">Mã nguồn UIT-SQL trên GitHub</a></p>
+      <p><a href="#section-home">Về trang bìa</a></p>
+    </footer>
+
     <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/shelf.js"></script>
   </body>
 </html>

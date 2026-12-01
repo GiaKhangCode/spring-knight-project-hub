@@ -1,11 +1,13 @@
 import { FRAME_COUNT, EAGER_FRAMES, MAX_DPR } from './config.js';
 import { preloadFrames } from './modules/preloader.js';
 import { initParticleSystem } from './modules/particles.js';
-import { drawImageCover, lerp, setupObserver } from './modules/scrollytelling.js';
+import { drawImageCover, lerp } from './modules/scrollytelling.js';
 
 const canvas = document.getElementById('hero-canvas');
 const ctx = canvas.getContext('2d', { alpha: false });
 const particleCanvas = document.getElementById('particle-canvas');
+const hero = document.querySelector('.hero');
+const stage = hero.querySelector('.hero__stage');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let frames = [];
@@ -13,11 +15,12 @@ let current = 0;
 let target = 0;
 let lastDrawn = -1;
 let rafId = null;
+let heroVisible = true;
 
 const resizeCanvas = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
+    canvas.width = Math.round(canvas.clientWidth * dpr);
+    canvas.height = Math.round(canvas.clientHeight * dpr);
     lastDrawn = -1;
     render();
 };
@@ -29,12 +32,16 @@ const render = () => {
     while (index > 0 && !frames[index]) index--;
     if (index === lastDrawn || !frames[index]) return;
     lastDrawn = index;
-    drawImageCover(ctx, frames[index], canvas.width, canvas.height);
+    // Khung hẹp phải cắt hai bên: lệch tâm sang trái để giữ hiệp sĩ trong khung.
+    const focusX = canvas.width < canvas.height * 1.3 ? 0.42 : 0.5;
+    drawImageCover(ctx, frames[index], canvas.width, canvas.height, focusX);
 };
 
 const readScroll = () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    target = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+    // Tiến độ chỉ tính trong đoạn khung hero còn dính trên màn hình.
+    const maxScroll = hero.offsetHeight - stage.offsetHeight;
+    const scrolled = -hero.getBoundingClientRect().top;
+    target = maxScroll > 0 ? Math.max(0, Math.min(1, scrolled / maxScroll)) : 0;
 };
 
 const tick = () => {
@@ -68,14 +75,19 @@ const init = async () => {
     current = target;
     render();
     hideLoader(loader);
-    setupObserver();
 
     const particles = initParticleSystem(particleCanvas);
     const syncParticles = () => {
-        if (reduceMotion.matches || document.hidden) particles.stop();
+        if (reduceMotion.matches || document.hidden || !heroVisible) particles.stop();
         else particles.start();
     };
     syncParticles();
+
+    // Ngừng vẽ hoa rơi khi hero đã cuộn khỏi màn hình.
+    new IntersectionObserver(([entry]) => {
+        heroVisible = entry.isIntersecting;
+        syncParticles();
+    }).observe(hero);
 
     window.addEventListener(
         'scroll',
@@ -89,6 +101,7 @@ const init = async () => {
         resizeCanvas();
         particles.resize();
         readScroll();
+        wake();
     });
     document.addEventListener('visibilitychange', () => {
         syncParticles();

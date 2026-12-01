@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="iSQL: Website hỗ trợ giảng viên và sinh viên UIT tổ chức thực hành, kiểm tra và đánh giá kỹ năng SQL với Lab, Contest, ca thi, mã đề, chấm tự động và phúc khảo."
+      content="iSQL: Website hỗ trợ UIT tổ chức thực hành, thi và đánh giá kỹ năng SQL với bài tập, kỳ thi, ca thi, mã đề, chấm tự động và phúc khảo."
     />
-    <meta name="theme-color" content="#0b0b14" />
+    <meta name="theme-color" content="#fffaf6" />
     <meta property="og:title" content="iSQL | Kỵ Sĩ Mùa Xuân" />
     <meta property="og:locale" content="vi_VN" />
     <title>iSQL | Kỵ Sĩ Mùa Xuân</title>
@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400..800&display=swap"
       rel="stylesheet"
     />
     <!-- CSS -->
@@ -24,361 +24,221 @@
     <link rel="stylesheet" href="../css/project.css" />
   </head>
   <body class="project-page">
-    <!-- Top Navigation -->
     <nav class="project-nav" aria-label="Điều hướng">
-      <a href="../index.html#section-projects" class="back-link"
-        >← Trở về Làng</a
-      >
+      <a href="../index.html#section-projects" class="back-link">← Trở về Làng</a>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="project-hero">
-      <div>
+    <main>
+      <header class="intro">
         <h1>iSQL</h1>
         <p>Nền tảng tổ chức thực hành, thi và chấm điểm SQL cho giảng viên và sinh viên UIT.</p>
+        </header>
+
+      <div class="cover">
+<figure class="shot">
+  <div class="slot" role="img" aria-label="Chưa có ảnh: Ảnh giao diện chính của iSQL"></div>
+  <figcaption>Giao diện chính của iSQL</figcaption>
+</figure>
       </div>
-    </header>
 
-    <!-- Content Grid -->
-    <main class="project-content-grid">
-      <!-- Sidebar Metadata -->
-      <aside class="project-meta">
-        <div class="meta-group">
-          <span class="meta-label">Thành viên tham gia</span>
-          <div class="meta-value">
-            Trần Huỳnh Gia Khang<br />
-            Bành Xuân Phúc<br />
-            Lâm Nguyên Phát<br />
-            Lê Quốc Kiệt<br />
-            Lai Mộc Huy<br />
-            Sơn Nguyễn Kỳ Duyên<br />
-            Nguyễn Thành Đức<br />
-            Huỳnh Đức Dũng
-          </div>
-        </div>
+<section class="chapter">
+<h2>Vì sao nhóm làm</h2>
+<p>iSQL là dự án chính của nhóm trong môn Phát triển ứng dụng web (IS207.R11). Qua khảo sát và phỏng vấn giảng viên (Thầy Phương, Thầy Long, Cô Phụng), nhóm thấy sinh viên phải tự cài phần mềm cơ sở dữ liệu; đề bài, môi trường chạy và nơi nộp bài nằm ở các công cụ khác nhau; bài chưa gửi có thể mất khi máy hoặc mạng gặp sự cố.</p>
+<p>Giảng viên thì tốn nhiều thời gian tạo đề, chia ca, chia mã đề và chấm bài, khó giám sát nhiều sinh viên cùng lúc, và cần phúc khảo cả bài đã chấm tự động. Nhiều lớp thi một lúc cũng tạo ra lưu lượng truy cập lớn.</p>
+<p>LeetCode, HackerRank, DataLemur, StrataScratch, SQLPad, CodeChef và Programiz PRO chủ yếu hướng đến người học tự luyện hoặc luyện phỏng vấn. iSQL tập trung vào quy trình <em>giảng viên tổ chức → sinh viên làm bài → hệ thống ghi nhận và chấm điểm → giảng viên quản lý kết quả</em>, phù hợp với việc giảng dạy và kiểm tra thực hành tại UIT.</p>
+</section>
 
-        <div class="meta-group meta-toc">
-          <span class="meta-label">Nội dung</span>
-          <div class="meta-value">
-            <a href="#muc-tieu" class="meta-link">Mục tiêu dự án</a><br />
-            <a href="#dieu-le" class="meta-link">Điều lệ &amp; Thỏa thuận</a
-            ><br />
-            <a href="#pham-vi" class="meta-link">Phạm vi</a><br />
-            <a href="#cong-nghe" class="meta-link">Công nghệ</a>
-          </div>
-        </div>
-      </aside>
+<section class="chapter">
+<h2>Một ca thi của sinh viên</h2>
+<div class="scene">
+<div class="scene__text">
+<h3>Vào phòng thi</h3>
+<p>Sinh viên đăng nhập bằng email, rồi mở khóa phòng thi bằng tài khoản thi được cấp riêng cho ca đó. Mọi thứ chạy trên trình duyệt, không cần cài phần mềm cơ sở dữ liệu. Đề chỉ hiện ra khi bắt đầu làm bài.</p>
+</div>
+<figure class="shot">
+  <div class="slot" role="img" aria-label="Chưa có ảnh: Màn hình vào phòng thi"></div>
+  <figcaption>Màn hình vào phòng thi</figcaption>
+</figure>
+</div>
+<div class="scene">
+<div class="scene__text">
+<h3>Làm bài mà không sợ mất</h3>
+<p>Sinh viên viết, chạy thử và nộp từng câu hoặc toàn bài. Bài nháp được tự lưu và khôi phục khi tải lại trang hoặc mất kết nối. Hết giờ, hệ thống tự nộp phần đã lưu.</p>
+</div>
+<figure class="shot">
+  <div class="slot" role="img" aria-label="Chưa có ảnh: Màn hình làm bài"></div>
+  <figcaption>Màn hình làm bài</figcaption>
+</figure>
+</div>
+<div class="scene">
+<div class="scene__text">
+<h3>Xem kết quả</h3>
+<p>Sau khi nộp, sinh viên xem điểm và nhận xét nếu kỳ thi cho phép; bài tập thì luôn hiển thị điểm. Yêu cầu phúc khảo và các cột điểm khác vẫn nằm trên Cổng thông tin của trường.</p>
+</div>
+<figure class="shot">
+  <div class="slot" role="img" aria-label="Chưa có ảnh: Màn hình xem kết quả"></div>
+  <figcaption>Màn hình xem kết quả</figcaption>
+</figure>
+</div>
+</section>
 
-      <!-- Main Body -->
-      <article class="project-body">
-        <!-- 1. Mục tiêu -->
-        <section id="muc-tieu">
-          <h2>Mục tiêu dự án</h2>
-          <p>
-            iSQL là dự án chính của nhóm trong môn Phát triển ứng dụng web
-            (IS207.R11), phát triển từ mini project UIT-SQL. Đây là website giúp
-            giảng viên và sinh viên Trường Đại học Công nghệ Thông tin (UIT) tổ
-            chức, thực hiện và đánh giá các bài thực hành (Lab) và bài thi SQL
-            thuộc học phần Cơ sở dữ liệu. Hệ thống tối ưu quy trình giao bài –
-            làm bài – nộp bài – chấm bài, hạn chế rủi ro mất bài của sinh viên
-            và giảm khối lượng chấm thủ công cho giảng viên.
-          </p>
+<section class="chapter">
+<h2>Phía giảng viên và giáo vụ</h2>
+<div class="scene">
+<div class="scene__text">
+<h3>Soạn câu hỏi và giao bài</h3>
+<p>Giảng viên soạn câu hỏi kèm schema, dữ liệu mẫu, đáp án chuẩn và bộ kiểm thử công khai hoặc ẩn, rồi giao bài tập cho lớp với giờ mở, hạn nộp và số lần nộp.</p>
+</div>
+<figure class="shot">
+  <div class="slot" role="img" aria-label="Chưa có ảnh: Soạn câu hỏi và giao bài"></div>
+  <figcaption>Soạn câu hỏi và giao bài</figcaption>
+</figure>
+</div>
+<div class="scene">
+<div class="scene__text">
+<h3>Tổ chức kỳ thi</h3>
+<p>Giáo vụ khoa lập kỳ thi, chia ca và phòng thi, gán lớp, tạo nhiều mã đề rồi cấp tài khoản thi theo từng ca.</p>
+</div>
+<figure class="shot">
+  <div class="slot" role="img" aria-label="Chưa có ảnh: Tạo kỳ thi, ca thi và mã đề"></div>
+  <figcaption>Tạo kỳ thi, ca thi và mã đề</figcaption>
+</figure>
+</div>
+<div class="scene">
+<div class="scene__text">
+<h3>Coi thi</h3>
+<p>Giám thị theo dõi phòng thi theo thời gian thực. Sinh viên rời trang quá số lần cho phép (mặc định 2) thì bài đã lưu được tự nộp và bị khóa, kèm nhật ký để giảng viên xem xét. Khi sự cố chính đáng, giám thị có thể mở khóa.</p>
+</div>
+<figure class="shot">
+  <div class="slot" role="img" aria-label="Chưa có ảnh: Giám sát ca thi"></div>
+  <figcaption>Giám sát ca thi</figcaption>
+</figure>
+</div>
+<div class="scene">
+<div class="scene__text">
+<h3>Chấm, phúc khảo và thống kê</h3>
+<p>Giảng viên chấm và nhận xét từng câu, lịch sử chấm được lưu lại. Với phúc khảo, giáo vụ phân công một giảng viên không đứng lớp của sinh viên đó chấm lại, và điểm cũ được giữ. Thống kê cho biết điểm trung bình, tỷ lệ đạt, phân phối điểm và so sánh giữa các lớp.</p>
+</div>
+<figure class="shot">
+  <div class="slot" role="img" aria-label="Chưa có ảnh: Chấm bài và thống kê"></div>
+  <figcaption>Chấm bài và thống kê</figcaption>
+</figure>
+</div>
+</section>
 
-          <h3>Vấn đề cần giải quyết</h3>
-          <p>
-            Các vấn đề được nhóm xác định qua khảo sát và phỏng vấn giảng viên
-            (Thầy Phương, Thầy Long, Cô Phụng):
-          </p>
-          <ul class="plain-list">
-            <li>
-              <strong>Với sinh viên.</strong> Phải cài đặt và cấu hình phần mềm
-              cơ sở dữ liệu trên máy cá nhân; đề bài, môi trường thực thi và
-              việc nộp bài nằm trên các công cụ khác nhau; có nguy cơ mất phần
-              bài chưa gửi khi thiết bị hoặc mạng gặp sự cố.
-            </li>
-            <li>
-              <strong>Với giảng viên.</strong> Tạo đề, chia ca thi, chia mã đề
-              và chấm số lượng lớn câu truy vấn SQL tốn nhiều thời gian; khó
-              giám sát đồng thời nhiều sinh viên trong một ca thi; cần phúc khảo
-              cả với bài đã được chấm tự động.
-            </li>
-            <li>
-              <strong>Về vận hành.</strong> Nhiều lớp thực hành hoặc thi cùng
-              lúc tạo ra lưu lượng truy cập lớn, trong khi hệ thống thực hành
-              hiện tại không lưu lại cơ sở dữ liệu do sinh viên tạo sau mỗi
-              request.
-            </li>
-          </ul>
+<section class="chapter">
+<h2>Một bài nộp được chấm thế nào</h2>
+<p>Câu lệnh của sinh viên chạy trên Microsoft SQL Server, tách khỏi cơ sở dữ liệu nghiệp vụ, trong schema riêng cho từng bài tập hoặc kỳ thi. Hệ thống so kết quả với đáp án trên cả test công khai và test ẩn, chấm từng phần và từng câu: DDL, DML, truy vấn và Trigger.</p>
+<p>Thứ tự dòng chỉ được xét khi đáp án có ORDER BY hoặc đề yêu cầu. Mục tiêu của nhóm là trả kết quả trong dưới 3 giây.</p>
+<figure class="shot">
+  <div class="slot" role="img" aria-label="Chưa có ảnh: Ví dụ một bài nộp và điểm từng phần"></div>
+  <figcaption>Ví dụ một bài nộp và điểm từng phần</figcaption>
+</figure>
+</section>
 
-          <h3>Điểm khác biệt</h3>
-          <p>
-            LeetCode, HackerRank, DataLemur, StrataScratch, SQLPad, CodeChef và
-            Programiz PRO chủ yếu hướng đến người học tự luyện hoặc luyện phỏng
-            vấn. iSQL tập trung vào quy trình <em>giảng viên tổ chức → sinh viên
-            làm bài → hệ thống ghi nhận và chấm điểm → giảng viên quản lý kết
-            quả</em>, phù hợp với việc giảng dạy và kiểm tra thực hành tại UIT.
-          </p>
+      <details class="dossier">
+        <summary>Hồ sơ dự án</summary>
+<section id="dieu-le">
+<h2>Bản điều lệ &amp; Thỏa thuận làm việc</h2>
+<p>Dự án là đồ án môn học, không có khách hàng thương mại bên ngoài. Giảng viên bộ môn đóng vai trò đại diện người dùng, cung cấp yêu cầu và phê duyệt các sản phẩm của nhóm.</p>
+<table class="kv-table">
+<tbody>
+<tr><th scope="row">Tên dự án</th><td>Phát triển website hỗ trợ tổ chức thực hành, kiểm tra và đánh giá kỹ năng SQL (iSQL)</td></tr>
+<tr><th scope="row">Mã số dự án</th><td>IS207R11-ISQL</td></tr>
+<tr><th scope="row">Quản lý dự án</th><td>Trần Huỳnh Gia Khang</td></tr>
+<tr><th scope="row">Đại diện giảng viên duyệt</th><td>Thầy Tạ Việt Phương (bộ môn Cơ sở dữ liệu, UIT)</td></tr>
+<tr><th scope="row">Thời gian</th><td>11/09/2026 – 06/12/2026 (khoảng 12 tuần)</td></tr>
+<tr><th scope="row">Phiên bản tài liệu</th><td>Project Charter 0.1 và Statement of Work 0.0.0, cập nhật 30/11/2026</td></tr>
+</tbody>
+</table>
+<h3>Mục tiêu cam kết</h3>
+<ul class="plain-list">
+<li>Chịu tải tối thiểu 200 sinh viên dùng đồng thời, tương ứng 5 lớp thực hành, mỗi lớp khoảng 40 sinh viên.</li>
+<li>Thời gian từ lúc nộp câu truy vấn đến lúc có kết quả chấm dưới 3 giây.</li>
+<li>Trong kịch bản 3 ca thi với sinh viên nộp dồn vào cuối ca, 100% câu đã nộp được lưu, không mất bài.</li>
+<li>Đạt 100% tiêu chí cô lập dữ liệu và phân quyền, tối thiểu 90% tiêu chí chức năng còn lại trong phạm vi, và đạt 4 tiêu chí phi chức năng.</li>
+</ul>
+<h3>Cột mốc</h3>
+<table>
+<thead><tr><th>Giai đoạn</th><th>Thời hạn</th></tr></thead>
+<tbody>
+<tr><td>1. Khởi tạo, lập kế hoạch và khảo sát</td><td>18/10/2026</td></tr>
+<tr><td>2. Phân tích và thiết kế hệ thống</td><td>07/11/2026</td></tr>
+<tr><td>3. Hoàn thiện phát triển hệ thống</td><td>25/11/2026</td></tr>
+<tr><td>4. Kiểm thử hệ thống</td><td>30/11/2026</td></tr>
+<tr><td>5. Sửa lỗi và triển khai</td><td>05/12/2026</td></tr>
+<tr><td>6. Báo cáo, bàn giao và nghiệm thu</td><td>06/12/2026</td></tr>
+</tbody>
+</table>
+<h3>Cơ cấu tổ chức</h3>
+<table>
+<thead><tr><th>Thành viên</th><th>Vị trí</th></tr></thead>
+<tbody>
+<tr><td>Trần Huỳnh Gia Khang</td><td>Project Manager / DevOps</td></tr>
+<tr><td>Bành Xuân Phúc, Lâm Nguyên Phát, Lê Quốc Kiệt</td><td>Backend Developer</td></tr>
+<tr><td>Lai Mộc Huy</td><td>Frontend Developer</td></tr>
+<tr><td>Sơn Nguyễn Kỳ Duyên, Nguyễn Thành Đức</td><td>Business Analyst</td></tr>
+<tr><td>Huỳnh Đức Dũng</td><td>Tester</td></tr>
+</tbody>
+</table>
+<h3>Thỏa thuận làm việc</h3>
+<ul class="plain-list">
+<li><strong>Chi phí.</strong> Đồ án môn học nên không tính nhân công. Hệ thống chạy trên Azure for Students bằng tín dụng miễn phí; tiền mặt chủ yếu là tên miền, khoảng 50.000 VNĐ, chia đều 8 thành viên (khoảng 6.250 VNĐ/người).</li>
+<li><strong>Thay đổi yêu cầu.</strong> Mọi thay đổi lập Change Request và đánh giá tác động; thay đổi về phạm vi, cột mốc hoặc nghiệm thu do Thầy Tạ Việt Phương phê duyệt. Từ 30/11/2026 dự án không nhận thêm chức năng mới.</li>
+<li><strong>Giao tiếp.</strong> Họp nhóm hằng tuần, trao đổi với giảng viên 2 tuần một lần; dùng Zalo, Notion và GitHub.</li>
+<li><strong>Chất lượng.</strong> Mã nguồn quản lý trên Git và được review trước khi gộp; tiến độ theo dõi trên Notion; đóng gói bằng Docker, CI/CD bằng GitHub Actions.</li>
+<li><strong>Bảo mật.</strong> Đề thi, đáp án chuẩn, bộ kiểm thử ẩn, danh sách sinh viên và điểm số không được chia sẻ ngoài mục đích học phần; dữ liệu thật không đưa vào công cụ AI công khai.</li>
+</ul>
+<h3>Rủi ro chính</h3>
+<ul class="plain-list">
+<li>Cô lập dữ liệu giữa sinh viên và giới hạn thời gian chạy truy vấn.</li>
+<li>Không kịp mốc bàn giao vì thành viên song song nhiều học phần.</li>
+<li>Quá tải khi nhiều lớp thi hoặc nộp bài cùng lúc.</li>
+<li>Mất bài khi mất kết nối; chấm sai do đáp án chuẩn có lỗi; ghi nhận nhầm vi phạm khi thi.</li>
+</ul>
+</section>
 
-          <h3>Người dùng mục tiêu</h3>
-          <div class="card-grid">
-            <div class="info-card">
-              <h4>Sinh viên</h4>
-              <p>Làm bài Lab và Contest, viết, chạy thử và nộp SQL ngay trên trình duyệt.</p>
-            </div>
-            <div class="info-card">
-              <h4>Giảng viên</h4>
-              <p>Lý thuyết hoặc thực hành: ra đề, chia ca, chấm bài, phúc khảo và theo dõi kết quả.</p>
-            </div>
-            <div class="info-card">
-              <h4>Trưởng bộ môn, quản trị viên</h4>
-              <p>Quản lý lớp, tài khoản, phân quyền và xem thống kê toàn môn.</p>
-            </div>
-          </div>
-        </section>
+<section id="pham-vi">
+<h2>Phạm vi</h2>
+<p>Hệ thống phục vụ năm vai trò: sinh viên, giảng viên thực hành, giáo vụ khoa, trưởng bộ môn và quản trị viên hệ thống. Một người có thể giữ nhiều vai trò.</p>
+<ul class="plain-list">
+<li><strong>Tài khoản và phân quyền.</strong> Đăng nhập bằng email, quên mật khẩu bằng mã OTP; tài khoản do quản trị viên cấp, nhập hàng loạt bằng CSV; tạo vai trò, sửa quyền; chỉ xem và sửa đúng phạm vi được phân công.</li>
+<li><strong>Lớp và câu hỏi.</strong> Giáo vụ quản lý môn học, học kỳ, lớp và phân công giảng viên; quản trị viên quản lý danh sách sinh viên của lớp; ngân hàng câu hỏi có test công khai, test ẩn và thư viện cơ sở dữ liệu mẫu.</li>
+<li><strong>Bài tập và luyện tập.</strong> Giao bài với giờ mở, hạn nộp, số lần nộp, bật tắt gợi ý; luyện tập tự do với cơ sở dữ liệu cá nhân.</li>
+<li><strong>Thực thi và chấm.</strong> DDL, DML, truy vấn và Trigger trên schema riêng; chấm tự động từng câu; tự lưu và tự nộp.</li>
+<li><strong>Kỳ thi.</strong> Ca thi, mã đề theo lớp, tài khoản thi tạm, coi thi trực tuyến, giám sát trang thi, tùy chọn hiển thị điểm.</li>
+<li><strong>Chấm, phúc khảo, báo cáo.</strong> Chấm và nhận xét từng câu, lịch sử chấm, phân công phúc khảo, thống kê, bảng điều khiển tiến độ của sinh viên.</li>
+<li><strong>Thông báo và vận hành.</strong> Thông báo trong ứng dụng, trang tổng quan, nhật ký hoạt động, dọn schema bài làm.</li>
+</ul>
+<h3>Ngoài phạm vi</h3>
+<ul class="plain-list">
+<li>Không thay thế Cổng thông tin của trường: sinh viên gửi yêu cầu phúc khảo và xem các cột điểm khác trên Portal.</li>
+<li>Không tổng hợp điểm theo tỷ lệ, điểm cộng, xuất Excel; không công bố hoặc ẩn điểm sau kỳ thi.</li>
+<li>Không có tự đăng ký tài khoản, đăng nhập một lần (SSO), nhắc hạn qua email, trợ lý AI.</li>
+<li>Không có bình luận, bảng xếp hạng, chia sẻ nội dung giữa các giảng viên.</li>
+<li>Chỉ hỗ trợ Microsoft SQL Server, chỉ có nền tảng Web.</li>
+<li>Giám sát trang thi chỉ dựa trên sự kiện trình duyệt cung cấp; không dùng camera và không tự kết luận gian lận.</li>
+<li>Không thu phí, không triển khai cho trường hoặc học phần khác.</li>
+</ul>
+</section>
 
-        <!-- 2. Bản điều lệ & Thỏa thuận -->
-        <section id="dieu-le">
-          <h2>Bản điều lệ &amp; Thỏa thuận làm việc</h2>
-          <p>
-            Dự án là đồ án môn học, không có khách hàng thương mại bên ngoài.
-            Giảng viên bộ môn đóng vai trò đại diện người dùng, cung cấp yêu cầu
-            và phê duyệt các sản phẩm của nhóm.
-          </p>
-
-          <table class="kv-table">
-            <tbody>
-              <tr>
-                <th scope="row">Tên dự án</th>
-                <td>
-                  Phát triển website hỗ trợ tổ chức thực hành, kiểm tra và đánh
-                  giá kỹ năng SQL (iSQL)
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Mã số dự án</th>
-                <td>IS207R11-ISQL</td>
-              </tr>
-              <tr>
-                <th scope="row">Quản lý dự án</th>
-                <td>Trần Huỳnh Gia Khang</td>
-              </tr>
-              <tr>
-                <th scope="row">Đại diện giảng viên duyệt</th>
-                <td>Thầy Tạ Việt Phương (bộ môn Cơ sở dữ liệu, UIT)</td>
-              </tr>
-              <tr>
-                <th scope="row">Thời gian</th>
-                <td>11/09/2026 – 06/12/2026 (khoảng 12 tuần)</td>
-              </tr>
-              <tr>
-                <th scope="row">Phiên bản tài liệu</th>
-                <td>
-                  Project Charter 0.1 (14/09/2026) · Statement of Work 0.0.0
-                  (21/09/2026)
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h3>Mục tiêu cam kết (S.M.A.R.T)</h3>
-          <ul class="plain-list">
-            <li>
-              Chịu tải tối thiểu 200 sinh viên dùng đồng thời, tương ứng 5 lớp
-              thực hành, mỗi lớp khoảng 40 sinh viên.
-            </li>
-            <li>
-              Thời gian từ lúc nộp câu truy vấn đến lúc có kết quả chấm dưới 3
-              giây.
-            </li>
-            <li>
-              Trong kịch bản 3 ca thi với sinh viên nộp dồn vào cuối ca, 100%
-              câu đã nộp được lưu, không mất bài.
-            </li>
-            <li>
-              Đạt ít nhất 95% tiêu chí kiểm thử (38 tiêu chí chức năng và 4
-              tiêu chí phi chức năng); các tiêu chí cô lập dữ liệu và phân
-              quyền phải đạt 100%.
-            </li>
-          </ul>
-
-          <h3>Cột mốc</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Giai đoạn</th>
-                <th>Thời hạn</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>1. Khởi tạo, lập kế hoạch và khảo sát</td><td>18/10/2026</td></tr>
-              <tr><td>2. Phân tích và thiết kế hệ thống</td><td>07/11/2026</td></tr>
-              <tr><td>3. Hoàn thiện phát triển hệ thống</td><td>25/11/2026</td></tr>
-              <tr><td>4. Kiểm thử hệ thống</td><td>30/11/2026</td></tr>
-              <tr><td>5. Sửa lỗi và triển khai</td><td>05/12/2026</td></tr>
-              <tr><td>6. Báo cáo, bàn giao và nghiệm thu</td><td>06/12/2026</td></tr>
-            </tbody>
-          </table>
-
-          <h3>Cơ cấu tổ chức</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Thành viên</th>
-                <th>Vị trí</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Trần Huỳnh Gia Khang</td><td>Project Manager / DevOps</td></tr>
-              <tr><td>Bành Xuân Phúc, Lâm Nguyên Phát, Lê Quốc Kiệt</td><td>Backend Developer</td></tr>
-              <tr><td>Lai Mộc Huy</td><td>Frontend Developer</td></tr>
-              <tr><td>Sơn Nguyễn Kỳ Duyên, Nguyễn Thành Đức</td><td>Business Analyst</td></tr>
-              <tr><td>Huỳnh Đức Dũng</td><td>Tester</td></tr>
-            </tbody>
-          </table>
-
-          <h3>Thỏa thuận làm việc</h3>
-          <ul class="plain-list">
-            <li>
-              <strong>Chi phí.</strong> Đồ án môn học nên không tính nhân công.
-              Chỉ có chi phí duy trì website, ước tính 650.000 VNĐ (VPS khoảng
-              200.000 VNĐ/tháng × 3 tháng, tên miền khoảng 50.000 VNĐ/năm, dịch
-              vụ AI dùng gói miễn phí), chia đều 8 thành viên, khoảng 81.250
-              VNĐ/người.
-            </li>
-            <li>
-              <strong>Thay đổi yêu cầu.</strong> Khi giảng viên yêu cầu thay đổi
-              hoặc bổ sung nghiệp vụ, nhóm lập Change Request, đánh giá tác động
-              về thời gian và công sức; chỉ thực hiện khi hai bên đồng thuận.
-              Khối lượng thay đổi không nên vượt khoảng 20% phạm vi ban đầu.
-            </li>
-            <li>
-              <strong>Giao tiếp.</strong> Họp nhóm hằng tuần, ghi biên bản trên
-              Notion; làm việc với giảng viên khi hoàn thành mỗi giai đoạn hoặc
-              khi cần làm rõ yêu cầu.
-            </li>
-            <li>
-              <strong>Chất lượng.</strong> Mã nguồn quản lý trên Git và được
-              review trước khi gộp; tiến độ theo dõi theo trạng thái công việc
-              trên Notion; triển khai tự động bằng Docker và GitHub Actions.
-            </li>
-            <li>
-              <strong>Bảo mật.</strong> Đề thi, đáp án chuẩn, bộ kiểm thử ẩn,
-              danh sách sinh viên và điểm số không được chia sẻ ngoài mục đích
-              học phần; dữ liệu thật không đưa vào công cụ AI công khai.
-            </li>
-          </ul>
-
-          <h3>Rủi ro chính</h3>
-          <ul class="plain-list">
-            <li>Yêu cầu chưa chốt hoặc thay đổi (quy trình phúc khảo, cách hiển thị điểm, ngưỡng hiệu năng).</li>
-            <li>Chậm tiến độ vì thành viên song song nhiều học phần.</li>
-            <li>Quá tải khi nhiều lớp thi hoặc nộp bài cùng lúc.</li>
-            <li>Sinh viên chạy lệnh nguy hiểm hoặc truy cập dữ liệu của nhau.</li>
-            <li>Mất bài khi mất kết nối; chấm sai do đáp án chuẩn có lỗi; ghi nhận nhầm vi phạm khi thi.</li>
-          </ul>
-        </section>
-
-        <!-- 3. Phạm vi -->
-        <section id="pham-vi">
-          <h2>Phạm vi</h2>
-          <p>Các chức năng thực hiện trong phạm vi dự án:</p>
-          <ul class="plain-list">
-            <li>
-              <strong>Tài khoản và phân quyền.</strong> Đăng nhập bằng email
-              trường, đổi và đặt lại mật khẩu; 5 vai trò (sinh viên, giảng viên
-              lý thuyết, giảng viên thực hành, trưởng bộ môn, quản trị viên),
-              một giảng viên có thể giữ nhiều vai trò; nhật ký thao tác điểm.
-            </li>
-            <li>
-              <strong>Lớp, ngân hàng câu hỏi và bài Lab.</strong> Tạo lớp, thêm
-              sinh viên từng người hoặc hàng loạt bằng CSV; soạn câu hỏi SQL
-              kèm schema, dữ liệu mẫu, đáp án chuẩn và bộ kiểm thử công khai
-              hoặc ẩn; tạo bài Lab (lưu nháp, xuất bản, giờ mở, hạn nộp, số lần
-              nộp).
-            </li>
-            <li>
-              <strong>Contest.</strong> Tạo Contest, chia ca thi, tạo nhiều mã
-              đề và phân phối đề; theo dõi ca thi theo thời gian thực; mở lại
-              bài bị khóa do sự cố chính đáng.
-            </li>
-            <li>
-              <strong>Làm bài và thực thi SQL.</strong> Viết, chạy thử và nộp
-              từng câu hoặc toàn bài trên trình duyệt; tự lưu nháp, khôi phục
-              khi tải lại trang hoặc mất kết nối; hết giờ tự nộp; thực hành đủ
-              DDL, DML, DQL trong schema riêng của từng sinh viên.
-            </li>
-            <li>
-              <strong>Giám sát trang thi.</strong> Bắt buộc toàn màn hình, một
-              phiên làm bài, ghi nhận sự kiện rời màn hình hoặc chuyển tab và
-              cảnh báo; vượt số lần cho phép (mặc định 3) thì tự khóa và nộp
-              bài đã lưu, kèm nhật ký để giảng viên xem xét.
-            </li>
-            <li>
-              <strong>Chấm bài và phúc khảo.</strong> Chấm tự động theo từng
-              phần (DDL, DML, truy vấn); giảng viên chấm thủ công, ghi chú,
-              chấm lại cả lớp; xử lý phúc khảo và lưu vết điểm cũ, điểm mới.
-            </li>
-            <li>
-              <strong>Báo cáo và thống kê.</strong> Tổng hợp điểm (Lab 20%,
-              Contest 80%, điểm cộng); thống kê giỏi, khá, trung bình, yếu; biểu
-              đồ phân phối điểm; so sánh giữa các lớp; xuất Excel đúng mẫu UIT.
-            </li>
-            <li>
-              <strong>Thông báo.</strong> Nhắc deadline và ca thi sắp diễn ra
-              trong ứng dụng và qua email.
-            </li>
-          </ul>
-
-          <h3>Ngoài phạm vi</h3>
-          <ul class="plain-list">
-            <li>Không thay thế Cổng thông tin của trường: sinh viên gửi yêu cầu phúc khảo và xem các cột điểm khác trên Portal, iSQL chỉ hiển thị điểm thực hành.</li>
-            <li>Chỉ hỗ trợ Microsoft SQL Server; chưa hỗ trợ MySQL, Oracle, PostgreSQL.</li>
-            <li>Chỉ có nền tảng Web, không có ứng dụng di động.</li>
-            <li>Giám sát trang thi chỉ dựa trên sự kiện trình duyệt cung cấp; không giám sát camera và không kết luận gian lận chỉ từ các sự kiện này.</li>
-            <li>Không đặt mục tiêu kinh doanh: không thu phí, không tích hợp thanh toán.</li>
-            <li>Đăng nhập một lần (SSO) của trường chỉ thực hiện nếu điều kiện kỹ thuật cho phép.</li>
-          </ul>
-        </section>
-
-        <!-- 4. Công nghệ -->
-        <section id="cong-nghe">
-          <h2>Công nghệ</h2>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Thành phần</th>
-                <th>Lựa chọn</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Front-end</td>
-                <td>ReactJS (Vite), ứng dụng riêng gọi API của backend.</td>
-              </tr>
-              <tr>
-                <td>Back-end</td>
-                <td>Laravel 11 (PHP 8.2+), chỉ cung cấp API; xác thực bằng Laravel Sanctum.</td>
-              </tr>
-              <tr>
-                <td>Cơ sở dữ liệu</td>
-                <td>
-                  Hai kết nối tách biệt: MySQL 8 lưu dữ liệu nghiệp vụ (người
-                  dùng, lớp, bài tập, bài nộp, phân quyền) và Microsoft SQL
-                  Server 2022 làm sandbox chạy và chấm SQL của sinh viên.
-                </td>
-              </tr>
-              <tr>
-                <td>Hàng đợi</td>
-                <td>Redis cho các tác vụ chấm bài chạy nền (queue job).</td>
-              </tr>
-              <tr>
-                <td>Quản lý mã nguồn, tiến độ</td>
-                <td>Git và GitHub (Pull Request, review mã); Notion cho danh sách công việc và biên bản họp.</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-      </article>
+<section id="cong-nghe">
+<h2>Công nghệ</h2>
+<table class="data-table">
+<thead><tr><th>Thành phần</th><th>Lựa chọn</th></tr></thead>
+<tbody>
+<tr><td>Front-end</td><td>ReactJS (TypeScript), giao diện tiếng Việt và tiếng Anh, chế độ sáng và tối.</td></tr>
+<tr><td>Back-end</td><td>Laravel 11 (PHP 8.3).</td></tr>
+<tr><td>Cơ sở dữ liệu</td><td>MySQL 8.0 lưu dữ liệu nghiệp vụ; Microsoft SQL Server 2022 thực thi và chấm bài.</td></tr>
+<tr><td>Hàng đợi, bộ đệm</td><td>Redis.</td></tr>
+<tr><td>Triển khai</td><td>Docker, GitHub Actions, Microsoft Azure for Students, tên miền riêng.</td></tr>
+<tr><td>Quản lý</td><td>GitHub cho mã nguồn và review; Notion cho công việc và biên bản.</td></tr>
+</tbody>
+</table>
+</section>
+      </details>
     </main>
+    <script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" integrity="sha384-L4eWrYFdqQ+LoGA0MMuqLqzV13x7SKkQaqacy4MED8e815dS37tTKlO/6xBEUpZW" crossorigin="anonymous"></script>
+    <script type="module" src="../js/book.js"></script>
   </body>
 </html>

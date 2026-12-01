@@ -1,278 +1,452 @@
-/* Custom CSS for Project Case Studies */
+/* Trang chi tiết dự án: một chương trong cuốn sách */
 .project-page {
-  background-color: #0b0b14;
-  color: var(--color-text-light);
-  overflow-y: auto;
-  font-family: var(--font-body);
+  --text-width: 40rem;
+}
+.project-page main {
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter) 5rem;
 }
 
 .project-nav {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  padding: 1.5rem 2rem;
-  z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: linear-gradient(to bottom, rgba(11, 11, 20, 0.95) 0%, transparent 100%);
+  padding: 1.5rem var(--gutter) 0;
 }
-
 .back-link {
-  color: var(--color-text-light);
-  text-decoration: none;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  opacity: 0.7;
-  transition: opacity 0.3s ease;
-}
-.back-link:hover { opacity: 1; color: var(--color-primary); }
-
-.project-hero {
-  height: 50vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-  background: radial-gradient(circle at center, rgba(255, 126, 179, 0.05) 0%, transparent 60%);
+  font-weight: 500;
 }
 
-.project-hero h1 {
-  font-size: 4.5rem;
-  margin-bottom: 1rem;
-  white-space: nowrap;
-  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+/* Mở đầu: tên dự án rồi tới ngay sản phẩm */
+.intro {
+  max-width: var(--text-width);
+  margin: clamp(2rem, 6vw, 4rem) 0 2.5rem;
 }
-
-.project-hero p {
-  font-size: 1.25rem;
-  color: var(--color-primary);
-  font-style: italic;
-  font-family: var(--font-heading);
-}
-
-.project-content-grid {
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  gap: 5rem;
-  max-width: 1200px;
-  margin: 5rem auto;
-  padding: 0 2rem;
-}
-
-.project-meta {
-  position: sticky;
-  top: 6rem;
-  align-self: start;
-}
-
-.meta-group {
-  margin-bottom: 2.5rem;
-}
-
-.meta-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: rgba(255, 240, 245, 0.7);
+.intro p {
   margin-bottom: 0.75rem;
-  display: block;
+  font-size: 1.375rem;
+}
+.intro .intro__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+.cover .shot {
+  max-width: 62rem;
+  margin: 0 auto;
 }
 
-.meta-value {
-  font-size: 1rem;
-  line-height: 1.6;
+.chapter {
+  margin-top: clamp(4rem, 9vw, 7rem);
 }
-
-.meta-link {
-  color: var(--color-primary);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s;
-}
-.meta-link:hover {
-  border-color: var(--color-primary);
-}
-
-.project-body section {
-  margin-bottom: 6rem;
-}
-
-.project-body h2 {
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
-  color: var(--color-text-light);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  padding-bottom: 1rem;
-}
-
-.project-body h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  margin-top: 3rem;
-  color: var(--color-primary);
-}
-
-.project-body p {
+.chapter > h2 {
+  font-size: clamp(1.875rem, 3.5vw, 2.75rem);
   margin-bottom: 1.5rem;
-  line-height: 1.8;
-  max-width: 800px;
+}
+.chapter > p,
+.chapter > .step-list {
+  max-width: var(--text-width);
 }
 
-a:focus-visible {
-  outline: 2px solid var(--color-primary);
+/* Chương không có cảnh xen kẽ: tiêu đề cột trái, nội dung cột phải */
+@media (min-width: 861px) {
+  .chapter:not(:has(> .scene)) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .chapter:not(:has(> .scene)) > h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .chapter:not(:has(> .scene)) > :not(h2) {
+    grid-column: 2;
+  }
+  /* Đoạn đầu tiên ngang hàng với tiêu đề */
+  .chapter:not(:has(> .scene)) > h2 + * {
+    margin-top: 0.375rem;
+  }
+}
+
+/* Mỗi cảnh: lời kể một bên, ảnh một bên, đổi bên luân phiên */
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  margin-top: 3.5rem;
+}
+.scene:nth-of-type(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.scene:nth-of-type(even) .scene__text {
+  order: 2;
+}
+
+/* Ảnh giao diện đóng khung như tranh in */
+.shot img,
+.slot {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--color-ink);
+}
+.shot img {
+  height: auto;
+  padding: 0.625rem;
+}
+/* Ô trống chờ ảnh */
+.slot {
+  aspect-ratio: 16 / 10;
+  border: 1px dashed var(--color-muted);
+}
+.shot figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+.chapter > .shot {
+  max-width: var(--text-width);
+  margin-top: 2rem;
+}
+
+/* Hồ sơ dự án, mở khi cần */
+.dossier {
+  margin-top: clamp(4rem, 9vw, 7rem);
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+}
+.dossier summary {
+  padding: 1.25rem 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dossier summary:focus-visible {
+  outline: 2px solid var(--color-ink);
   outline-offset: 4px;
 }
+.dossier section {
+  max-width: 52rem;
+  padding: 2rem 0;
+}
+.dossier h2 {
+  font-size: 1.75rem;
+}
+.dossier h3 {
+  margin-top: 2.5rem;
+}
 
-/* Minimalist Tables for Editorial Design */
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 2rem;
-  margin-bottom: 3rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
 }
-
-th, td {
-  padding: 1.25rem 1rem 1.25rem 0;
-  text-align: left;
-  border-bottom: 1px solid rgba(255, 240, 245, 0.1);
-  vertical-align: top;
-}
-
-th {
-  font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: 1.15rem;
-  color: var(--color-text-light);
-  width: 25%;
-}
-
+th,
 td {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: rgba(255, 240, 245, 0.8);
+  padding: 0.875rem 1rem 0.875rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-rule);
 }
-
-@media (max-width: 900px) {
-  .project-content-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  .project-meta {
-    position: static;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
+th {
+  font-weight: 700;
 }
-@media (max-width: 760px) {
-  .project-body section { overflow-x: auto; }
-  table { min-width: 520px; }
+td {
+  color: var(--color-muted);
 }
-@media (max-width: 600px) {
-  .project-meta { grid-template-columns: 1fr; }
-  .project-hero h1 { font-size: 3rem; white-space: normal; }
+.kv-table th {
+  width: 30%;
 }
-
-/* ---- Bổ sung cho trang chi tiết dự án (UIT-SQL) ---- */
-.project-body h4 {
-  font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: 1.2rem;
-  margin: 1.5rem 0 0.75rem;
-  color: var(--color-text-light);
+.data-table th:first-child {
+  width: 22%;
 }
 
 .plain-list,
 .step-list {
-  max-width: 800px;
-  margin: 0 0 1.5rem;
+  margin-bottom: 1.5rem;
   padding-left: 1.25rem;
-  line-height: 1.8;
 }
 .plain-list li,
 .step-list li {
   margin-bottom: 0.6rem;
   padding-left: 0.25rem;
+  color: var(--color-muted);
 }
-.plain-list li,
-.step-list li { color: rgba(255, 240, 245, 0.85); font-weight: 400; }
-.plain-list li::marker { color: var(--color-primary); }
-.step-list li::marker { color: var(--color-primary); font-family: var(--font-heading); }
-.plain-list strong { color: var(--color-text-light); font-weight: 500; }
+.step-list li {
+  font-size: 1.1875rem;
+}
+.plain-list li::marker,
+.step-list li::marker {
+  color: var(--color-accent);
+}
+.plain-list strong {
+  color: var(--color-ink);
+}
 
-.project-body code {
-  font-size: 0.9em;
-  padding: 0.1em 0.4em;
-  border-radius: 4px;
-  background: rgba(255, 240, 245, 0.08);
-}
-
-.meta-toc { margin-bottom: 0; }
-.meta-toc .meta-link { display: inline-block; margin-bottom: 0.35rem; font-size: 0.9rem; }
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin: 1.5rem 0 0;
-}
-.info-card {
-  padding: 1.5rem;
-  border: 1px solid rgba(255, 240, 245, 0.1);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.02);
-}
-.info-card h4 { margin-top: 0; color: var(--color-primary); }
-.info-card p { margin: 0; font-size: 0.95rem; line-height: 1.7; }
-
-/* Bảng khoá-giá trị và bảng dữ liệu nhiều cột */
-.kv-table th { width: 30%; }
-.kv-table th,
-.kv-table td { font-size: 1rem; }
-.data-table th:first-child { width: 18%; }
-.data-table th { width: auto; }
-
-/* Hình sơ đồ và mockup */
-.doc-figure { margin: 2rem 0; }
-.doc-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 240, 245, 0.12);
-  background: #fff;
-}
-.doc-figure a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
-.doc-figure figcaption {
-  margin-top: 0.75rem;
-  font-size: 0.85rem;
-  color: rgba(255, 240, 245, 0.6);
-}
-.figure-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem 2rem;
-  margin: 2rem 0;
-}
-.figure-grid .doc-figure { margin: 0; }
-.project-body > section > .doc-figure:first-of-type { max-width: 420px; }
-
-@media (max-width: 900px) {
-  .meta-toc { display: none; }
-  .card-grid { grid-template-columns: 1fr; }
+@media (max-width: 860px) {
+  .scene,
+  .scene:nth-of-type(even) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .scene:nth-of-type(even) .scene__text {
+    order: 0;
+  }
 }
 @media (max-width: 760px) {
-  .figure-grid { grid-template-columns: 1fr; }
-  .kv-table { min-width: 0; }
+  .dossier section {
+    overflow-x: auto;
+  }
+  .data-table {
+    min-width: 520px;
+  }
 }
 
-/* Hero có ảnh nền (ảnh kỵ sĩ từ bộ frame của trang chủ) phủ lớp tối để chữ dễ đọc */
-.project-hero.hero-art {
-  background:
-    radial-gradient(ellipse at center, rgba(11, 11, 20, 0.82) 0%, rgba(11, 11, 20, 0.55) 55%, rgba(11, 11, 20, 0.35) 100%),
-    linear-gradient(to bottom, rgba(11, 11, 20, 0.55) 0%, rgba(11, 11, 20, 0.15) 40%, rgba(11, 11, 20, 0.95) 100%),
-    url('../../public/assets/frames/frame-097.webp') center 40% / cover no-repeat;
+/* ---------- Chế độ sách lật (book.js) ---------- */
+.is-book {
+  --desk: #4c4a50;
+  overflow-x: hidden;
+  background: var(--desk);
+}
+.is-book main {
+  display: none;
+}
+.is-book .project-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  padding-top: 1rem;
+}
+.is-book .back-link {
+  color: #fff;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3.5rem 0 4.5rem;
+}
+/* Bề rộng sách tính sao cho cả hai trang vừa chiều cao màn hình */
+.stage__holder {
+  width: min(calc(100% - 10rem), calc((100vh - 8rem) * 1.4286));
+}
+
+.stage button {
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.stage button:hover {
+  color: #f6c9d9;
+}
+.stage button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.stage button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.stage__side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.5rem 1.25rem;
+  font-size: 4.5rem !important;
+  line-height: 1;
+}
+.stage__side--prev {
+  left: 0.5rem;
+}
+.stage__side--next {
+  right: 0.5rem;
+}
+.stage__bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem;
+  color: #fff;
+}
+
+/* Một trang giấy: mọi kích thước tính theo bề rộng trang nên phóng to thu nhỏ đều nhau.
+   Không đặt display/position cho .sheet vì thư viện tự điều khiển. */
+.sheet {
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--color-paper);
+}
+.sheet__inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 2.25em 2.25em 1em;
+  font-size: 3.2cqw;
+  line-height: 1.5;
+}
+/* Bóng ở gáy sách */
+.--landscape .sheet.--left .sheet__inner {
+  background: linear-gradient(to left, rgba(40, 25, 20, 0.2), rgba(40, 25, 20, 0.04) 4%, transparent 11%);
+}
+.--landscape .sheet.--right .sheet__inner {
+  background: linear-gradient(to right, rgba(40, 25, 20, 0.2), rgba(40, 25, 20, 0.04) 4%, transparent 11%);
+}
+.sheet__body {
+  display: flow-root;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.sheet__number {
+  padding-top: 0.5em;
+  text-align: center;
+  font-size: 0.8em;
+  color: var(--color-muted);
+}
+.sheet--even .sheet__number {
+  text-align: left;
+}
+.sheet--odd .sheet__number {
+  text-align: right;
+}
+
+.sheet h1 {
+  margin-bottom: 0.25em;
+  font-size: 2.75em;
+}
+.sheet h2 {
+  margin-bottom: 0.6em;
+  font-size: 1.75em;
+}
+.sheet h3 {
+  margin: 0.5em 0 0.35em;
+  font-size: 1.3em;
+}
+.sheet p {
+  margin-bottom: 0.7em;
+  font-size: 1em;
+}
+.sheet .intro__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25em;
+  font-weight: 700;
+}
+.sheet .scene {
+  display: block;
+  margin: 0;
+}
+.sheet .shot {
+  margin: 0.75em 0 0;
+}
+.sheet .shot img {
+  padding: 0.3em;
+}
+.sheet .shot figcaption {
+  margin-top: 0.4em;
+  font-size: 0.85em;
+}
+.sheet .is-tight .shot img,
+.sheet .is-tight .slot,
+.sheet .is-tight img {
+  width: 68%;
+  margin: 0 auto;
+}
+.sheet .plain-list,
+.sheet .step-list {
+  margin-bottom: 0.7em;
+  padding-left: 1.25em;
+}
+.sheet .plain-list li,
+.sheet .step-list li {
+  margin-bottom: 0.4em;
+  padding-left: 0.15em;
+  font-size: 0.95em;
+}
+.sheet table {
+  min-width: 0;
+  margin: 0.25em 0 0.75em;
+  font-size: 0.82em;
+}
+.sheet th,
+.sheet td {
+  padding: 0.45em 0.6em 0.45em 0;
+  overflow-wrap: anywhere;
+}
+.sheet .sheet__end {
+  margin-top: 1em;
+  text-align: center;
+  font-size: 1.3em;
+}
+.sheet__end:first-child {
+  padding-top: 8em;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .stage__holder {
+    width: min(calc(100% - 1.5rem), 550px, calc((100vh - 9rem) * 0.714));
+  }
+  .stage__side {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .stage__holder {
+    width: calc(100% - 1rem);
+  }
+  .stage__bar [data-go='first'],
+  .stage__bar [data-go='last'] {
+    display: none;
+  }
+}
+/* Khi in: bỏ sách, in nội dung gốc */
+@media print {
+  .stage {
+    display: none;
+  }
+  .is-book main {
+    display: block;
+  }
+}
+
+/* Trang của từng thành viên trong sách Hội kỵ sĩ */
+.member__role {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.portrait {
+  width: min(15rem, 100%);
+  margin: 1rem 0;
+}
+.portrait .slot {
+  aspect-ratio: 3 / 4;
+}
+.sheet .member__role {
+  color: var(--color-accent);
+  text-align: center;
+}
+.sheet .member h2,
+.sheet h2:has(+ .member__role) {
+  margin-bottom: 0.15em;
+  text-align: center;
+}
+.sheet .portrait {
+  width: 44%;
+  margin: 0.75em auto 1.25em;
 }
