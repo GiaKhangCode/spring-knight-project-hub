@@ -3,154 +3,412 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Project Hub | Nhóm Kỵ Sĩ Mùa Xuân</title>
-    <meta name="description" content="Tổng hợp các dự án của nhóm Kỵ Sĩ Mùa Xuân: UIT-SQL (học và kiểm tra truy vấn cơ sở dữ liệu) và iSQL (tổ chức thực hành, thi và chấm điểm SQL cho giảng viên và sinh viên UIT)." />
-    <meta name="theme-color" content="#fffaf6" />
+    <title>Kỵ Sĩ Mùa Xuân — Tủ Sách Dự Án UIT</title>
+    <meta
+      name="description"
+      content="Tổng hợp ba ấn phẩm dự án của nhóm Kỵ Sĩ Mùa Xuân (IS207.R11, UIT): UIT-SQL, iSQL và biên niên Hội Kỵ Sĩ."
+    />
+    <meta name="theme-color" content="#29251d" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Project Hub | Nhóm Kỵ Sĩ Mùa Xuân" />
-    <meta property="og:description" content="Các dự án của nhóm Kỵ Sĩ Mùa Xuân." />
+    <meta property="og:title" content="Kỵ Sĩ Mùa Xuân — Tủ Sách Dự Án UIT" />
+    <meta
+      property="og:description"
+      content="Chuyến phiêu lưu bắt đầu từ một câu SELECT. Ba cuốn sách của nhóm Kỵ Sĩ Mùa Xuân: UIT-SQL, iSQL và Hội Kỵ Sĩ."
+    />
     <meta property="og:locale" content="vi_VN" />
-    <script>document.documentElement.classList.add("js");</script>
-    <link rel="preload" as="image" href="../public/assets/frames/frame-041.webp" type="image/webp" />
-    <link rel="modulepreload" href="js/main.js" />
-    <!-- Fonts -->
+    <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="../public/assets/frames/frame-061.webp"
+      type="image/webp"
+    />
+
+    <!-- Editorial Serif Font with Full Vietnamese Support -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap"
       rel="stylesheet"
     />
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/layout.css" />
-    <link rel="stylesheet" href="css/shelf.css" />
+
+    <link rel="stylesheet" href="css/showcase.css" />
   </head>
-  <body>
-    <a class="skip-link" href="#section-projects">Bỏ qua tới danh sách dự án</a>
-    <!-- Loading Screen -->
-    <div id="loading-screen" role="status" aria-live="polite">
-      <div id="loading-text">Đang lật trang sách... 0%</div>
-    </div>
+  <body data-mode="gallery" data-menu="closed" data-scrolled="false">
+    <a class="skip-link" href="#section-projects">Tới tủ sách dự án</a>
+
+    <!-- Thanh điều hướng cố định -->
+    <header class="topbar" id="topbar">
+      <a class="brand" id="brandLink" href="#section-home" aria-label="Kỵ Sĩ Mùa Xuân — Trang bìa">
+        <img
+          class="brand__crest"
+          src="assets/brand/logo-crest.png"
+          alt=""
+          width="46"
+          height="46"
+        />
+        <span class="brand__text">
+          <span>Kỵ Sĩ Mùa Xuân</span>
+          <span class="brand__sub">Đồ án IS207.R11 · UIT</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <button
+          class="icon-button"
+          id="menuButton"
+          type="button"
+          aria-label="Mở mục lục"
+          aria-expanded="false"
+          aria-controls="menuLayer"
+        >
+          <span class="menu-glyph" aria-hidden="true"></span>
+        </button>
+        <a class="ticket-button" id="collectionButton" href="#section-projects">
+          Tủ Sách · 03
+        </a>
+      </div>
+    </header>
 
     <main>
-      <!-- Trang bìa: cuộn để hiệp sĩ di chuyển -->
-      <section class="hero" id="section-home">
-        <div class="hero__stage">
-          <div class="hero__art" aria-hidden="true">
+      <!-- ================================================================
+           ACT 1 — Trang bìa Scrollytelling: Hiệp sĩ cưỡi ngựa bước đi khi cuộn
+           (57 khung hình gốc phủ tông màu cổ điển ấm hài hòa với Tủ sách)
+           ================================================================ -->
+      <section class="cover-hero" id="section-home" aria-label="Trang bìa nhóm Kỵ Sĩ Mùa Xuân">
+        <div class="cover-hero__stage">
+          <div class="cover-hero__art" aria-hidden="true">
             <canvas id="hero-canvas"></canvas>
-            <canvas id="particle-canvas"></canvas>
+            <div class="cover-hero__grade"></div>
+            <div class="cover-hero__vignette"></div>
+            <div class="hero-petals">
+              <span class="blossom" style="--blossom-x: 11%; --blossom-size: 20px; --blossom-r: 22deg; --blossom-duration: 13s; --blossom-delay: -3s;"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="blossom" style="--blossom-x: 26%; --blossom-size: 15px; --blossom-r: 84deg; --blossom-duration: 11s; --blossom-delay: -7s;"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="blossom" style="--blossom-x: 44%; --blossom-size: 22px; --blossom-r: -18deg; --blossom-duration: 14s; --blossom-delay: -5s;"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="blossom" style="--blossom-x: 68%; --blossom-size: 16px; --blossom-r: 46deg; --blossom-duration: 12s; --blossom-delay: -9s;"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="blossom" style="--blossom-x: 86%; --blossom-size: 18px; --blossom-r: 12deg; --blossom-duration: 15s; --blossom-delay: -2s;"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
           </div>
 
-          <!-- Mảng giấy có mép loang, đè liền lên tranh -->
-          <svg class="paper paper--side" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <filter id="deckle" x="-30%" y="-10%" width="160%" height="120%" color-interpolation-filters="sRGB">
-                <feTurbulence type="fractalNoise" baseFrequency="0.09 0.06" numOctaves="4" seed="7" />
-                <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" />
-              </filter>
-            </defs>
-            <g filter="url(#deckle)">
-              <path class="paper__halo" d="M24 -10 C10 18 17 38 12 58 C6 76 17 92 13 110 L120 110 L120 -10 Z" />
-              <path class="paper__sheet" d="M32 -10 C18 18 25 38 20 58 C15 76 26 92 22 110 L120 110 L120 -10 Z" />
-            </g>
-          </svg>
+          <div class="cover-hero__inner">
+            <div class="cover-hero__content">
+              <p class="cover-hero__kicker">Phát triển ứng dụng web · IS207.R11 · UIT</p>
+              <h1 class="cover-hero__title">Kỵ Sĩ <span>Mùa Xuân</span></h1>
+              <p class="cover-hero__motto">“Chuyến phiêu lưu bắt đầu từ một câu SELECT.”</p>
+              <p class="cover-hero__lead">
+                Nơi lưu giữ ba ấn phẩm của nhóm trên hành trình xây dựng hệ thống học tập,
+                thực hành và tổ chức thi truy vấn SQL dành cho giảng viên và sinh viên UIT.
+              </p>
+              <div class="cover-hero__actions">
+                <a class="hero-cta hero-cta--primary" href="#section-projects">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22.5V5.5Z"/>
+                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z"/>
+                  </svg>
+                  Khám phá tủ sách
+                </a>
+                <a class="hero-cta hero-cta--ghost" href="projects/hoi-ky-si.html">Hội kỵ sĩ</a>
+              </div>
+            </div>
+          </div>
 
-          <div class="cover-text">
-            <h1>Kỵ Sĩ <br />Mùa Xuân</h1>
-            <p>Chuyến phiêu lưu bắt đầu từ một câu SELECT.</p>
-            <nav aria-label="Mục lục">
-              <ul class="contents">
-                <li><a href="#section-projects">Dự án của nhóm</a></li>
-                <li><a href="projects/hoi-ky-si.html">Hội kỵ sĩ</a></li>
-              </ul>
-            </nav>
+          <a class="scroll-cue" href="#section-projects" aria-label="Cuộn xuống để hiệp sĩ bước đi và mở tủ sách">
+            <span>Cuộn xuống để mở tủ sách</span>
+            <span class="scroll-cue__line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ACT 2 — Dải biên niên 3 ấn phẩm trước khi vào kệ sách 3D
+           ================================================================ -->
+      <section class="chronicle" id="section-chronicle" aria-label="Tổng quan ba ấn phẩm">
+        <div class="chronicle__inner">
+          <header class="chronicle__header">
+            <h2 class="chronicle__heading">Ba ấn phẩm của một hành trình</h2>
+            <p class="chronicle__intro">
+              Từ đồ án khởi đầu đến nền tảng tổ chức thi SQL hoàn chỉnh và hồ sơ tám thành viên viết nên từng trang sách.
+            </p>
+          </header>
+
+          <div class="chronicle__grid">
+            <button class="chronicle__item" type="button" data-jump-book="uit-sql">
+              <span class="chronicle__num">Quyển I · 18 trang</span>
+              <strong class="chronicle__title">UIT-SQL</strong>
+              <p class="chronicle__desc">
+                Mini project luyện tập và kiểm tra truy vấn T-SQL trong môi trường tách biệt, chấm tự động và tích hợp trợ giảng AI.
+              </p>
+              <span class="chronicle__link">Xem quyển I trên kệ</span>
+            </button>
+
+            <button class="chronicle__item" type="button" data-jump-book="isql">
+              <span class="chronicle__num">Quyển II · 18 trang</span>
+              <strong class="chronicle__title">iSQL</strong>
+              <p class="chronicle__desc">
+                Dự án chính tổ chức ca thi, chia mã đề, tự lưu bài nháp, giám sát trực tuyến, phúc khảo và chịu tải 200 sinh viên.
+              </p>
+              <span class="chronicle__link">Xem quyển II trên kệ</span>
+            </button>
+
+            <button class="chronicle__item" type="button" data-jump-book="hoi-ky-si">
+              <span class="chronicle__num">Quyển III · 10 trang</span>
+              <strong class="chronicle__title">Hội Kỵ Sĩ</strong>
+              <p class="chronicle__desc">
+                Tám thành viên phụ trách từ phân tích nghiệp vụ, thiết kế UI/UX, lập trình Back-end đến kiểm thử và triển khai.
+              </p>
+              <span class="chronicle__link">Xem quyển III trên kệ</span>
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- Kệ sách -->
-      <section class="leaf" id="section-projects">
-        <svg class="leaf__edge" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <filter id="deckle-top" x="-5%" y="-60%" width="110%" height="220%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.025 0.08" numOctaves="4" seed="3" />
-              <feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-          </defs>
-          <path filter="url(#deckle-top)" d="M-30 34 C200 18 380 44 620 30 C860 16 1020 42 1230 26 L1230 80 L-30 80 Z" />
-        </svg>
-        <div class="spread">
-          <header class="opening">
-            <h2>Kệ sách của nhóm</h2>
-            <p>Mỗi dự án là một cuốn. Chọn một cuốn để mở ra đọc.</p>
-          </header>
-          <div class="shelf">
-            <ul class="shelf__row">
-            <li class="shelf__filler" aria-hidden="true"><svg class="decor" width="124" height="230" viewBox="0 0 124 230"><path d="M62 175 C60 130 40 100 30 42 M62 165 C66 110 66 60 62 18 M63 150 C76 110 90 80 92 46 M62 130 L48 70 M70 125 L106 20 M52 110 L20 84 M74 120 L80 82" fill="none" stroke="#7a4a35" stroke-width="3" stroke-linecap="round"/><g fill="#f2a7c3"><g transform="translate(30 42) scale(1.2)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(62 18) scale(1)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(92 46) scale(1.3)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(48 70) scale(0.9)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(80 82) scale(0.8)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(20 84) scale(0.7)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g><g transform="translate(106 20) scale(0.7)"><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(0)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(72)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(144)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(216)"/><ellipse cy="-6" rx="4.2" ry="6.5" transform="rotate(288)"/><circle r="2.4" fill="#b8923f"/></g></g><path d="M44 168 H80 L76 180 C96 192 98 214 84 230 H40 C26 214 28 192 48 180 Z" fill="#2f5597"/><path d="M34 202 H90" stroke="#b8923f" stroke-width="3"/></svg></li>
-            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:34px;--h:300px;--cloth:#c98b6b"></div></li>
-            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:48px;--h:335px;--cloth:#6d5a8c"></div></li>
-            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:28px;--h:270px;--cloth:#d4a94f"></div></li>
-            <li>
-              <a class="tome tome--uit" href="projects/uit-sql.html" aria-label="UIT-SQL: Luyện tập và kiểm tra truy vấn, chấm tự động.">
-                <span class="tome__vol" aria-hidden="true">
-                  <span class="tome__spine"><b>UIT-SQL</b></span>
-                  <span class="tome__front">
-                    <b>UIT-SQL</b>
-                    <span class="tome__art"></span>
-                    <small>Luyện tập và kiểm tra truy vấn, chấm tự động.</small>
-                    <small><i>Mở sách</i></small>
-                  </span>
+      <!-- ================================================================
+           ACT 3 — Tủ sách 3D tương tác (ThreeUI BestsellersBookShowcase)
+           ================================================================ -->
+      <section
+        class="stage"
+        id="section-projects"
+        aria-label="Tủ sách tương tác nhóm Kỵ Sĩ Mùa Xuân"
+      >
+        <div class="hero-header" aria-hidden="true">
+          <p class="hero-motto">Mỗi dự án là một cuốn. Chọn một cuốn để mở ra đọc.</p>
+          <h2 class="hero-word">Mùa Xuân</h2>
+        </div>
+
+        <div class="gallery" aria-label="Ba cuốn sách của nhóm Kỵ Sĩ Mùa Xuân">
+          <!-- Quyển I: UIT-SQL -->
+          <button
+            class="book-card"
+            type="button"
+            data-book="uit-sql"
+            aria-label="Xem chi tiết sách UIT-SQL"
+            style="
+              --cover-color: #363126;
+              --cover: url('../assets/covers/cover-uit-sql.webp');
+            "
+          >
+            <span class="book" aria-hidden="true">
+              <span class="book-shadow"></span>
+              <span class="book-back"></span>
+              <span class="page-block"></span>
+              <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+              <span class="front-cover">
+                <span class="cover-copy">
+                  <span class="cover-kicker">Quyển I · Đồ án nhỏ</span>
+                  <span class="cover-title">UIT-SQL</span>
+                  <span class="cover-subtitle">Thực hành &amp; Chấm truy vấn</span>
+                  <span></span>
+                  <span class="cover-footer">React · FastAPI · SQL Server</span>
                 </span>
-              </a>
-            </li>
-            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:40px;--h:315px;--cloth:#4d6b8f"></div></li>
-            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:26px;--h:285px;--cloth:#b65f6a"></div></li>
-            <li>
-              <a class="tome tome--isql" href="projects/isql.html" aria-label="iSQL: Tổ chức thực hành, thi và chấm điểm SQL cho UIT.">
-                <span class="tome__vol" aria-hidden="true">
-                  <span class="tome__spine"><b>iSQL</b></span>
-                  <span class="tome__front">
-                    <b>iSQL</b>
-                    <span class="tome__art"></span>
-                    <small>Tổ chức thực hành, thi và chấm điểm SQL cho UIT.</small>
-                    <small><i>Mở sách</i></small>
-                  </span>
+              </span>
+              <span class="open-badge">Đọc</span>
+            </span>
+          </button>
+
+          <!-- Quyển II: iSQL (Dự án chính, ở giữa) -->
+          <button
+            class="book-card"
+            type="button"
+            data-book="isql"
+            aria-label="Xem chi tiết sách iSQL"
+            style="
+              --cover-color: #945a3e;
+              --cover: url('../assets/covers/cover-isql.webp');
+            "
+          >
+            <span class="book" aria-hidden="true">
+              <span class="book-shadow"></span>
+              <span class="book-back"></span>
+              <span class="page-block"></span>
+              <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+              <span class="front-cover">
+                <span class="cover-copy">
+                  <span class="cover-kicker">Quyển II · Dự án chính</span>
+                  <span class="cover-title">iSQL</span>
+                  <span class="cover-subtitle">Thi &amp; Đánh giá SQL cho UIT</span>
+                  <span></span>
+                  <span class="cover-footer">Laravel · SQL Server · Redis</span>
                 </span>
-              </a>
-            </li>
-            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:52px;--h:325px;--cloth:#7d8f5a"></div></li>
-            <li class="shelf__filler" aria-hidden="true"><div class="filler" style="--w:30px;--h:295px;--cloth:#8c5a44"></div></li>
-            <li>
-              <a class="tome tome--team" href="projects/hoi-ky-si.html" aria-label="Hội kỵ sĩ: Tám người viết nên hai cuốn sách này.">
-                <span class="tome__vol" aria-hidden="true">
-                  <span class="tome__spine"><b>Hội kỵ sĩ</b></span>
-                  <span class="tome__front">
-                    <b>Hội kỵ sĩ</b>
-                    <span class="tome__art"></span>
-                    <small>Tám người viết nên hai cuốn sách này.</small>
-                    <small><i>Mở sách</i></small>
-                  </span>
+              </span>
+              <span class="open-badge">Đọc</span>
+            </span>
+          </button>
+
+          <!-- Quyển III: Hội kỵ sĩ -->
+          <button
+            class="book-card"
+            type="button"
+            data-book="hoi-ky-si"
+            aria-label="Xem chi tiết sách Hội kỵ sĩ"
+            style="
+              --cover-color: #4a5943;
+              --cover: url('../assets/covers/cover-hoi-ky-si.webp');
+            "
+          >
+            <span class="book" aria-hidden="true">
+              <span class="book-shadow"></span>
+              <span class="book-back"></span>
+              <span class="page-block"></span>
+              <span class="page-fan"><i></i><i></i><i></i><i></i></span>
+              <span class="front-cover">
+                <span class="cover-copy">
+                  <span class="cover-kicker">Quyển III · Biên niên</span>
+                  <span class="cover-title">Hội<br />Kỵ Sĩ</span>
+                  <span class="cover-subtitle">Tám Thành Viên Nhóm</span>
+                  <span></span>
+                  <span class="cover-footer">IS207.R11 · ĐH CNTT · 2026</span>
                 </span>
-              </a>
-            </li>
-            <li class="shelf__filler" aria-hidden="true"><div class="filler filler--lean" style="--w:32px;--h:260px;--cloth:#5b7f8c"></div></li>
-            <li class="shelf__filler" aria-hidden="true"><svg class="decor" width="112" height="140" viewBox="0 0 112 140"><path d="M6 6 H106 V62 C106 100 82 124 56 136 C30 124 6 100 6 62 Z" fill="#2f5597" stroke="#b8923f" stroke-width="6"/><text x="56" y="88" font-size="62" text-anchor="middle" fill="#f1d58f">&#x269C;&#xFE0E;</text></svg></li>
-            </ul>
-            <div class="shelf__plank" aria-hidden="true"></div>
-            <p class="shelf__hint opening">Rê chuột lên gáy sách để xem bìa.</p>
+              </span>
+              <span class="open-badge">Đọc</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Bảng chi tiết bên phải khi chọn sách -->
+        <section
+          class="detail-panel"
+          id="detailPanel"
+          aria-live="polite"
+          aria-hidden="true"
+          inert
+        >
+          <p class="detail-kicker" id="detailKicker">Quyển II · Dự án chính</p>
+          <h2 class="detail-title" id="detailTitle">iSQL</h2>
+
+          <div
+            class="detail-scroll"
+            id="detailScroll"
+            tabindex="0"
+            aria-label="Tổng quan cuốn sách"
+          >
+            <p class="detail-description" id="detailDescription"></p>
+
+            <section class="doc-section" aria-labelledby="detailStepsLabel">
+              <p class="doc-label" id="detailStepsLabel">Nội dung trong sách</p>
+              <ol class="doc-steps" id="detailSteps"></ol>
+            </section>
+
+            <section class="doc-section" aria-labelledby="detailHighlightLabel">
+              <p class="doc-label" id="detailHighlightLabel">Điểm nhấn</p>
+              <div class="prompt-block"><code id="detailHighlight"></code></div>
+            </section>
+
+            <section class="doc-section" aria-labelledby="detailNoteLabel">
+              <p class="doc-label" id="detailNoteLabel">Ghi chú biên tập</p>
+              <p class="doc-review" id="detailNote"></p>
+            </section>
           </div>
+        </section>
+
+        <!-- Thanh thao tác neo đáy màn hình khi xem chi tiết -->
+        <div class="bottom-dock" id="bottomDock" aria-hidden="true" inert>
+          <div class="meta-row" aria-label="Thông tin ấn bản">
+            <div class="stars" aria-hidden="true">
+              <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+            </div>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span class="review-source" id="detailSource">IS207.R11 · UIT</span>
+            <span class="year" id="detailYear">2026</span>
+          </div>
+          <hr class="detail-rule" />
+          <div class="action-rail" id="actionRail" aria-label="Thao tác với cuốn sách"></div>
+        </div>
+
+        <button
+          class="close-button"
+          id="closeButton"
+          type="button"
+          aria-label="Đóng xem chi tiết"
+          tabindex="-1"
+        >
+          ×
+        </button>
+
+        <!-- Cánh hoa anh đào rơi nhẹ quanh cuốn sách đang mở -->
+        <div class="blossom-field" aria-hidden="true">
+          <span class="blossom" style="--blossom-x: 4%; --blossom-size: 26px; --blossom-r: 18deg; --blossom-duration: 10s; --blossom-delay: -4s;"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="blossom" style="--blossom-x: 13%; --blossom-size: 18px; --blossom-r: 74deg; --blossom-duration: 8.5s; --blossom-delay: -1s;"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="blossom" style="--blossom-x: 24%; --blossom-size: 23px; --blossom-r: -20deg; --blossom-duration: 11s; --blossom-delay: -7s;"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="blossom" style="--blossom-x: 35%; --blossom-size: 17px; --blossom-r: 48deg; --blossom-duration: 9.5s; --blossom-delay: -5s;"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="blossom" style="--blossom-x: 44%; --blossom-size: 24px; --blossom-r: 12deg; --blossom-duration: 12s; --blossom-delay: -8s;"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="blossom" style="--blossom-x: 92%; --blossom-size: 21px; --blossom-r: -14deg; --blossom-duration: 10.5s; --blossom-delay: -9s;"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="blossom" style="--blossom-x: 97%; --blossom-size: 16px; --blossom-r: 56deg; --blossom-duration: 8s; --blossom-delay: -2s;"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
       </section>
     </main>
 
-    <footer class="colophon">
-      <p>Nhóm Kỵ Sĩ Mùa Xuân, đồ án môn Phát triển ứng dụng web (IS207.R11), UIT.</p>
-      <p><a href="https://github.com/GiaKhangCode/SQL-UIT" target="_blank" rel="noopener">Mã nguồn UIT-SQL trên GitHub</a></p>
-      <p><a href="#section-home">Về trang bìa</a></p>
+    <!-- ACT 4 — Chân trang biên niên -->
+    <footer class="site-colophon">
+      <div class="site-colophon__inner">
+        <div class="site-colophon__brand">
+          <img
+            src="assets/brand/logo-crest.png"
+            alt="Huy hiệu nhóm Kỵ Sĩ Mùa Xuân"
+            width="52"
+            height="52"
+            loading="lazy"
+          />
+          <div>
+            <strong>Nhóm Kỵ Sĩ Mùa Xuân</strong>
+            <span>Đồ án môn Phát triển ứng dụng web (IS207.R11), ĐH CNTT — UIT.</span>
+          </div>
+        </div>
+        <ul class="site-colophon__links">
+          <li><a href="projects/uit-sql.html">UIT-SQL</a></li>
+          <li><a href="projects/isql.html">iSQL</a></li>
+          <li><a href="projects/hoi-ky-si.html">Hội kỵ sĩ</a></li>
+          <li><a href="https://github.com/GiaKhangCode/SQL-UIT" target="_blank" rel="noopener noreferrer">GitHub UIT-SQL</a></li>
+          <li><a href="https://sql-uit-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Bản Demo</a></li>
+          <li><a href="#section-home">Về trang bìa</a></li>
+        </ul>
+      </div>
     </footer>
 
-    <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/shelf.js"></script>
+    <!-- Mục lục toàn màn hình -->
+    <nav class="menu-layer" id="menuLayer" aria-label="Mục lục tủ sách" inert>
+      <img
+        class="menu-crest"
+        src="assets/brand/logo-crest.png"
+        alt="Huy hiệu nhóm Kỵ Sĩ Mùa Xuân"
+        width="82"
+        height="82"
+      />
+      <ul class="menu-list">
+        <li>
+          <a class="menu-link" href="#section-home" data-menu-close>
+            <span>Trang bìa</span>
+            <span class="menu-link__meta">Mở đầu</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-link" href="projects/uit-sql.html">
+            <span>UIT-SQL</span>
+            <span class="menu-link__meta">18 trang</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-link" href="projects/isql.html">
+            <span>iSQL</span>
+            <span class="menu-link__meta">18 trang</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-link" href="projects/hoi-ky-si.html">
+            <span>Hội Kỵ Sĩ</span>
+            <span class="menu-link__meta">10 trang</span>
+          </a>
+        </li>
+      </ul>
+      <div class="menu-footer">
+        <span>Nhóm Kỵ Sĩ Mùa Xuân · Môn Phát triển ứng dụng web (IS207.R11), UIT</span>
+        <a href="https://github.com/GiaKhangCode/SQL-UIT" target="_blank" rel="noopener noreferrer">
+          Mã nguồn UIT-SQL trên GitHub
+        </a>
+      </div>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script defer src="js/showcase.js"></script>
   </body>
 </html>

@@ -1,16 +1,20 @@
 :root {
-    /* Giấy, mực xanh theo giáp hiệp sĩ, hồng đậm cho liên kết */
-    --color-paper: #fffaf6;
-    --color-paper-shade: #f8eeee;
-    --color-ink: #1d2f57;
-    --color-muted: #46557a;
-    --color-accent: #a83a63;
-    --color-gold: #b8923f;   /* chỉ trang trí, không dùng cho chữ */
-    --color-rule: #dccfcc;
+  /* Bảng màu giấy cổ, mực nâu ấm, vàng đồng và đất nung đồng nhất với Tủ sách */
+  --color-desk: #29251d;
+  --color-desk-deep: #1d1a15;
+  --color-paper: #f3ead6;
+  --color-paper-shade: #e9dcc0;
+  --color-ink: #29251d;
+  --color-muted: #574a38;
+  --color-accent: #9c4b32;
+  --color-gold: #c3a47b;
+  --color-gold-bright: #dbc39c;
+  --color-rule: #d4c4a6;
 
-    /* Một họ chữ cho cả "cuốn sách" */
-    --font-book: 'Alegreya', Georgia, serif;
+  /* Kiểu chữ biên tập tiếng Việt trang nhã */
+  --font-book: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Alegreya", Georgia, serif;
 
-    --page-width: 1100px;
-    --gutter: clamp(1.5rem, 6vw, 4rem);
+  --page-width: 1100px;
+  --gutter: clamp(1.5rem, 6vw, 4rem);
 }

@@ -7,15 +7,16 @@
       name="description"
       content="iSQL: Website hỗ trợ UIT tổ chức thực hành, thi và đánh giá kỹ năng SQL với bài tập, kỳ thi, ca thi, mã đề, chấm tự động và phúc khảo."
     />
-    <meta name="theme-color" content="#fffaf6" />
+    <meta name="theme-color" content="#29251d" />
     <meta property="og:title" content="iSQL | Kỵ Sĩ Mùa Xuân" />
     <meta property="og:locale" content="vi_VN" />
+    <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
     <title>iSQL | Kỵ Sĩ Mùa Xuân</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap"
       rel="stylesheet"
     />
     <!-- CSS -->
@@ -25,7 +26,18 @@
   </head>
   <body class="project-page">
     <nav class="project-nav" aria-label="Điều hướng">
-      <a href="../index.html#section-projects" class="back-link">← Trở về Làng</a>
+      <div class="project-nav__left">
+        <a href="../index.html#section-projects" class="back-link">← Về tủ sách</a>
+        <a href="../index.html#section-home" class="project-nav__brand" aria-label="Kỵ Sĩ Mùa Xuân">
+          <img src="../assets/brand/logo-crest.png" alt="" width="34" height="34" />
+          <span>Kỵ Sĩ Mùa Xuân</span>
+        </a>
+      </div>
+      <ul class="book-switcher" aria-label="Chuyển sách">
+        <li><a href="uit-sql.html">UIT-SQL</a></li>
+        <li><a href="isql.html" aria-current="page">iSQL</a></li>
+        <li><a href="hoi-ky-si.html">Hội kỵ sĩ</a></li>
+      </ul>
     </nav>
 
     <main>
@@ -239,6 +251,6 @@
       </details>
     </main>
     <script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" integrity="sha384-L4eWrYFdqQ+LoGA0MMuqLqzV13x7SKkQaqacy4MED8e815dS37tTKlO/6xBEUpZW" crossorigin="anonymous"></script>
-    <script type="module" src="../js/book.js"></script>
+    <script defer src="../js/book.js"></script>
   </body>
 </html>

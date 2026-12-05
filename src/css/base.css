@@ -1,83 +1,90 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-    background-color: var(--color-paper);
-    font-family: var(--font-book);
-    font-size: 1.125rem;
-    line-height: 1.65;
-    color: var(--color-ink);
+  background-color: var(--color-paper);
+  font-family: var(--font-book);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Typography Base */
-h1, h2, h3 {
-    font-weight: 800;
-    line-height: 1.15;
-    text-wrap: balance;
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: var(--color-ink);
 }
 
 h1 {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.03em;
 }
 
 h2 {
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
-    margin-bottom: 1rem;
+  font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
 }
 
 h3 {
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
+  font-size: 1.45rem;
+  margin-bottom: 0.5rem;
 }
 
 p {
-    font-size: 1.1875rem;
-    margin-bottom: 1.25rem;
-    color: var(--color-muted);
+  font-size: 1.15rem;
+  margin-bottom: 1.2rem;
+  color: var(--color-muted);
 }
 
-/* Không dùng chữ nghiêng: nhấn mạnh bằng độ đậm */
 em {
-    font-style: normal;
-    font-weight: 600;
+  font-style: italic;
+  font-weight: 500;
 }
 
 a {
-    color: var(--color-accent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 180ms ease;
 }
 
 a:hover {
-    color: var(--color-ink);
+  color: var(--color-ink);
 }
 
 a:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 4px;
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
 }
 
-/* Canh đều hai bên cho đoạn văn và danh sách */
 p,
 li {
-    text-align: justify;
-    text-wrap: pretty;
+  text-align: justify;
+  text-wrap: pretty;
 }
-/* Phần mở đầu mỗi mục, chân trang và trang kết vẫn căn giữa */
+
 .opening p,
 .colophon p,
 p.sheet__end {
-    text-align: center;
+  text-align: center;
 }
