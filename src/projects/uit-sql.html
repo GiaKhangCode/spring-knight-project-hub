@@ -1,467 +1,514 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="UIT-SQL: Website thực hành và thi truy vấn SQL tự động dành cho sinh viên UIT, với chấm điểm tự động, quản lý lớp, bài tập, cuộc thi và trợ giảng AI."
-    />
-    <meta name="theme-color" content="#29251d" />
-    <meta property="og:title" content="UIT-SQL | Kỵ Sĩ Mùa Xuân" />
-    <meta property="og:locale" content="vi_VN" />
-    <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
-    <title>UIT-SQL | Kỵ Sĩ Mùa Xuân</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap"
-      rel="stylesheet"
-    />
-    <!-- CSS -->
-    <link rel="stylesheet" href="../css/variables.css" />
-    <link rel="stylesheet" href="../css/base.css" />
-    <link rel="stylesheet" href="../css/project.css" />
-  </head>
-  <body class="project-page">
-    <nav class="project-nav" aria-label="Điều hướng">
-      <div class="project-nav__left">
-        <a href="../index.html#section-projects" class="back-link">← Về tủ sách</a>
-        <a href="../index.html#section-home" class="project-nav__brand" aria-label="Kỵ Sĩ Mùa Xuân">
-          <img src="../assets/brand/logo-crest.png" alt="" width="34" height="34" />
-          <span>Kỵ Sĩ Mùa Xuân</span>
-        </a>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="UIT-SQL: Website thực hành và thi truy vấn SQL tự động dành cho sinh viên UIT, với chấm điểm tự động, quản lý lớp, bài tập, cuộc thi và trợ giảng AI." />
+  <meta name="theme-color" content="#29251d" />
+  <meta property="og:title" content="UIT-SQL | Kỵ Sĩ Mùa Xuân" />
+  <meta property="og:locale" content="vi_VN" />
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
+  <title>UIT-SQL | Kỵ Sĩ Mùa Xuân</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap"
+    rel="stylesheet" />
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/project.css" />
+</head>
+
+<body class="project-page">
+  <nav class="project-nav" aria-label="Điều hướng">
+    <div class="project-nav__left">
+      <a href="../index.html#section-projects" class="back-link">← Về tủ sách</a>
+      <a href="../index.html#section-home" class="project-nav__brand" aria-label="Kỵ Sĩ Mùa Xuân">
+        <img src="../assets/brand/logo-crest.png" alt="" width="34" height="34" />
+        <span>Kỵ Sĩ Mùa Xuân</span>
+      </a>
+    </div>
+    <ul class="book-switcher" aria-label="Chuyển sách">
+      <li><a href="uit-sql.html" aria-current="page">UIT-SQL</a></li>
+      <li><a href="isql.html">iSQL</a></li>
+      <li><a href="hoi-ky-si.html">Hội kỵ sĩ</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <h1>UIT-SQL</h1>
+      <p>Hệ thống học tập và kiểm tra ngôn ngữ truy vấn cơ sở dữ liệu.</p>
+      <p class="intro__links">
+        <a href="https://github.com/GiaKhangCode/SQL-UIT" target="_blank" rel="noopener">Kho Mã Nguồn (GitHub)</a>
+        <a href="https://sql-uit-frontend.vercel.app/" target="_blank" rel="noopener">Bản Demo</a>
+        <a href="https://drive.google.com/drive/folders/11gsebAsaAFin1HJr2R9vsJ-5AsITzE15?usp=sharing" target="_blank"
+          rel="noopener">Video giới thiệu</a>
+      </p>
+    </header>
+
+    <div class="cover">
+      <figure class="shot">
+        <a href="../assets/uit-sql/mockup-bang-dieu-khien.webp" target="_blank" rel="noopener"><img
+            src="../assets/uit-sql/mockup-bang-dieu-khien.webp" alt="Bảng điều khiển của sinh viên" loading="lazy"
+            width="963" height="642" /></a>
+        <figcaption>Bản thiết kế bảng điều khiển của sinh viên</figcaption>
+      </figure>
+    </div>
+
+    <section class="chapter">
+      <h2>Vì sao nhóm làm</h2>
+      <p>UIT-SQL là mini project của nhóm trong môn Phát triển ứng dụng web (IS207.R11). Sinh viên chủ yếu luyện SQL
+        trên máy cá nhân, không có nơi tập trung để nhận bài, làm bài và biết kết quả ngay. Môn lập trình C++ đã có
+        Wecode với bài tập, lớp và deadline, còn môn SQL thì chưa có không gian tương tự.</p>
+      <p>Phía giảng viên, việc chạy thử và chấm hàng chục đến hàng trăm bài gây quá tải, phản hồi chậm. Khi kiểm tra,
+        khó đồng bộ giờ bắt đầu, dừng bài đúng giờ và quản lý đề, nên khó giữ công bằng.</p>
+    </section>
+
+    <section class="chapter">
+      <h2>Một buổi làm bài của sinh viên</h2>
+      <div class="scene">
+        <div class="scene__text">
+          <h3>Đăng nhập vào lớp</h3>
+          <p>Mỗi người vào bằng tài khoản của mình và thấy đúng phần việc theo vai trò. Ngoài bài được giao, sinh viên
+            còn có thể luyện tập tự do, tìm kiếm, lọc và đánh dấu bài yêu thích.</p>
+        </div>
+        <figure class="shot">
+          <a href="../assets/uit-sql/mockup-dang-nhap.webp" target="_blank" rel="noopener"><img
+              src="../assets/uit-sql/mockup-dang-nhap.webp" alt="Màn hình đăng nhập" loading="lazy" width="992"
+              height="688" /></a>
+          <figcaption>Bản thiết kế màn hình đăng nhập</figcaption>
+        </figure>
       </div>
-      <ul class="book-switcher" aria-label="Chuyển sách">
-        <li><a href="uit-sql.html" aria-current="page">UIT-SQL</a></li>
-        <li><a href="isql.html">iSQL</a></li>
-        <li><a href="hoi-ky-si.html">Hội kỵ sĩ</a></li>
-      </ul>
-    </nav>
-
-    <main>
-      <header class="intro">
-        <h1>UIT-SQL</h1>
-        <p>Hệ thống học tập và kiểm tra ngôn ngữ truy vấn cơ sở dữ liệu.</p>
-        <p class="intro__links">
-<a href="https://github.com/GiaKhangCode/SQL-UIT" target="_blank" rel="noopener">Kho Mã Nguồn (GitHub)</a>
-<a href="https://sql-uit-frontend.vercel.app/" target="_blank" rel="noopener">Bản Demo</a>
-<a href="https://drive.google.com/drive/folders/11gsebAsaAFin1HJr2R9vsJ-5AsITzE15?usp=sharing" target="_blank" rel="noopener">Video giới thiệu</a>
-</p>
-</header>
-
-      <div class="cover">
-<figure class="shot">
-  <a href="../assets/uit-sql/mockup-bang-dieu-khien.webp" target="_blank" rel="noopener"><img src="../assets/uit-sql/mockup-bang-dieu-khien.webp" alt="Bảng điều khiển của sinh viên" loading="lazy" width="963" height="642" /></a>
-  <figcaption>Bản thiết kế bảng điều khiển của sinh viên</figcaption>
-</figure>
+      <div class="scene">
+        <div class="scene__text">
+          <h3>Viết và chạy thử</h3>
+          <p>Đề bài, trình soạn thảo SQL có tô màu cú pháp và kết quả nằm trên cùng một màn hình. Khi bí, trợ giảng AI
+            gợi ý hướng làm nhưng không đưa đáp án, và giảng viên có thể tắt nó theo từng bài.</p>
+        </div>
+        <figure class="shot">
+          <a href="../assets/uit-sql/mockup-lam-bai-sql.webp" target="_blank" rel="noopener"><img
+              src="../assets/uit-sql/mockup-lam-bai-sql.webp" alt="Không gian làm bài SQL" loading="lazy" width="965"
+              height="688" /></a>
+          <figcaption>Bản thiết kế không gian làm bài SQL</figcaption>
+        </figure>
       </div>
+      <div class="scene">
+        <div class="scene__text">
+          <h3>Nộp bài và xem kết quả</h3>
+          <p>Bài được chấm tự động ngay sau khi nộp. Lịch sử nộp bài được giữ lại, và sinh viên nhận thông báo khi giảng
+            viên chấm tay hoặc nhận xét.</p>
+        </div>
+        <figure class="shot">
+          <a href="../assets/uit-sql/mockup-ket-qua-nop-bai.webp" target="_blank" rel="noopener"><img
+              src="../assets/uit-sql/mockup-ket-qua-nop-bai.webp" alt="Màn hình kết quả sau khi nộp bài" loading="lazy"
+              width="965" height="640" /></a>
+          <figcaption>Màn hình kết quả sau khi nộp bài</figcaption>
+        </figure>
+      </div>
+    </section>
 
-<section class="chapter">
-<h2>Vì sao nhóm làm</h2>
-<p>UIT-SQL là mini project của nhóm trong môn Phát triển ứng dụng web (IS207.R11). Sinh viên chủ yếu luyện SQL trên máy cá nhân, không có nơi tập trung để nhận bài, làm bài và biết kết quả ngay. Môn lập trình C++ đã có Wecode với bài tập, lớp và deadline, còn môn SQL thì chưa có không gian tương tự.</p>
-<p>Phía giảng viên, việc chạy thử và chấm hàng chục đến hàng trăm bài gây quá tải, phản hồi chậm. Khi kiểm tra, khó đồng bộ giờ bắt đầu, dừng bài đúng giờ và quản lý đề, nên khó giữ công bằng.</p>
-</section>
+    <section class="chapter">
+      <h2>Phía giảng viên và quản trị</h2>
+      <div class="scene">
+        <div class="scene__text">
+          <h3>Ra đề và mở cuộc thi</h3>
+          <p>Giảng viên xây kho bài tập gồm schema, dữ liệu mẫu, test case và đáp án chuẩn, rồi giao bài hoặc mở cuộc
+            thi có giờ bắt đầu và kết thúc cho lớp mình phụ trách.</p>
+        </div>
+        <figure class="shot">
+          <a href="../assets/uit-sql/mockup-tao-cuoc-thi.webp" target="_blank" rel="noopener"><img
+              src="../assets/uit-sql/mockup-tao-cuoc-thi.webp" alt="Giao diện tạo cuộc thi" loading="lazy" width="941"
+              height="522" /></a>
+          <figcaption>Bản thiết kế màn hình tạo cuộc thi</figcaption>
+        </figure>
+      </div>
+      <div class="scene">
+        <div class="scene__text">
+          <h3>Chấm lại bằng tay</h3>
+          <p>Giảng viên xem bài nộp, ghi nhận xét và có thể ghi đè điểm. Điểm tự động vẫn được giữ để đối chiếu.</p>
+        </div>
+        <figure class="shot">
+          <a href="../assets/uit-sql/mockup-cham-bai-thu-cong.webp" target="_blank" rel="noopener"><img
+              src="../assets/uit-sql/mockup-cham-bai-thu-cong.webp" alt="Giao diện chấm bài thủ công" loading="lazy"
+              width="949" height="525" /></a>
+          <figcaption>Bản thiết kế màn hình chấm bài</figcaption>
+        </figure>
+      </div>
+      <div class="scene">
+        <div class="scene__text">
+          <h3>Quản trị hệ thống</h3>
+          <p>Giáo vụ khoa duyệt giảng viên, tạo lớp và học kỳ, khóa hoặc cấp lại tài khoản, xem tổng quan hệ thống và
+            nhật ký hoạt động.</p>
+        </div>
+        <figure class="shot">
+          <a href="../assets/uit-sql/mockup-tong-quan-quan-tri.webp" target="_blank" rel="noopener"><img
+              src="../assets/uit-sql/mockup-tong-quan-quan-tri.webp" alt="Tổng quan hệ thống của quản trị viên"
+              loading="lazy" width="802" height="363" /></a>
+          <figcaption>Bản thiết kế màn hình tổng quan</figcaption>
+        </figure>
+      </div>
+    </section>
 
-<section class="chapter">
-<h2>Một buổi làm bài của sinh viên</h2>
-<div class="scene">
-<div class="scene__text">
-<h3>Đăng nhập vào lớp</h3>
-<p>Mỗi người vào bằng tài khoản của mình và thấy đúng phần việc theo vai trò. Ngoài bài được giao, sinh viên còn có thể luyện tập tự do, tìm kiếm, lọc và đánh dấu bài yêu thích.</p>
-</div>
-<figure class="shot">
-  <a href="../assets/uit-sql/mockup-dang-nhap.webp" target="_blank" rel="noopener"><img src="../assets/uit-sql/mockup-dang-nhap.webp" alt="Màn hình đăng nhập" loading="lazy" width="992" height="688" /></a>
-  <figcaption>Bản thiết kế màn hình đăng nhập</figcaption>
-</figure>
-</div>
-<div class="scene">
-<div class="scene__text">
-<h3>Viết và chạy thử</h3>
-<p>Đề bài, trình soạn thảo SQL có tô màu cú pháp và kết quả nằm trên cùng một màn hình. Khi bí, trợ giảng AI gợi ý hướng làm nhưng không đưa đáp án, và giảng viên có thể tắt nó theo từng bài.</p>
-</div>
-<figure class="shot">
-  <a href="../assets/uit-sql/mockup-lam-bai-sql.webp" target="_blank" rel="noopener"><img src="../assets/uit-sql/mockup-lam-bai-sql.webp" alt="Không gian làm bài SQL" loading="lazy" width="965" height="688" /></a>
-  <figcaption>Bản thiết kế không gian làm bài SQL</figcaption>
-</figure>
-</div>
-<div class="scene">
-<div class="scene__text">
-<h3>Nộp bài và xem kết quả</h3>
-<p>Bài được chấm tự động ngay sau khi nộp. Lịch sử nộp bài được giữ lại, và sinh viên nhận thông báo khi giảng viên chấm tay hoặc nhận xét.</p>
-</div>
-<figure class="shot">
-  <div class="slot" role="img" aria-label="Chưa có ảnh: Kết quả sau khi nộp bài"></div>
-  <figcaption>Màn hình kết quả sau khi nộp bài</figcaption>
-</figure>
-</div>
-</section>
+    <section class="chapter">
+      <h2>Một bài nộp được chấm thế nào</h2>
+      <ol class="step-list">
+        <li>
+          Kiểm tra an toàn câu lệnh: chỉ cho phép SELECT hoặc CTE, chặn các
+          lệnh làm thay đổi dữ liệu.
+        </li>
+        <li>
+          Chạy trên schema và dữ liệu mẫu của đề, trong bảng tạm riêng cho
+          mỗi lượt chạy, với timeout 5 giây.
+        </li>
+        <li>
+          So sánh kết quả với đáp án chuẩn trên từng test case: khớp tên và
+          thứ tự cột, bỏ qua thứ tự dòng.
+        </li>
+        <li>
+          Trả về kết quả Accepted, Partial, Wrong Answer, Runtime Error hoặc
+          Time Limit Exceeded kèm số test case đạt trên tổng số.
+        </li>
+        <li>
+          Tính điểm: Accepted được điểm tối đa, Partial được điểm theo tỉ lệ
+          test case đạt, các trường hợp còn lại 0 điểm. Giảng viên có thể
+          ghi đè bằng điểm chấm tay; điểm tự động vẫn được giữ để đối chiếu.
+        </li>
+      </ol>
+      <figure class="shot">
+        <a href="../assets/uit-sql/mockup-cham-tu-dong-testcase.webp" target="_blank" rel="noopener"><img
+            src="../assets/uit-sql/mockup-cham-tu-dong-testcase.webp"
+            alt="Ví dụ một câu SQL đã nộp và kết quả từng test case" loading="lazy" width="965" height="560" /></a>
+        <figcaption>Ví dụ một câu SQL đã nộp và kết quả từng test case</figcaption>
+      </figure>
+    </section>
 
-<section class="chapter">
-<h2>Phía giảng viên và quản trị</h2>
-<div class="scene">
-<div class="scene__text">
-<h3>Ra đề và mở cuộc thi</h3>
-<p>Giảng viên xây kho bài tập gồm schema, dữ liệu mẫu, test case và đáp án chuẩn, rồi giao bài hoặc mở cuộc thi có giờ bắt đầu và kết thúc cho lớp mình phụ trách.</p>
-</div>
-<figure class="shot">
-  <a href="../assets/uit-sql/mockup-tao-cuoc-thi.webp" target="_blank" rel="noopener"><img src="../assets/uit-sql/mockup-tao-cuoc-thi.webp" alt="Giao diện tạo cuộc thi" loading="lazy" width="941" height="522" /></a>
-  <figcaption>Bản thiết kế màn hình tạo cuộc thi</figcaption>
-</figure>
-</div>
-<div class="scene">
-<div class="scene__text">
-<h3>Chấm lại bằng tay</h3>
-<p>Giảng viên xem bài nộp, ghi nhận xét và có thể ghi đè điểm. Điểm tự động vẫn được giữ để đối chiếu.</p>
-</div>
-<figure class="shot">
-  <a href="../assets/uit-sql/mockup-cham-bai-thu-cong.webp" target="_blank" rel="noopener"><img src="../assets/uit-sql/mockup-cham-bai-thu-cong.webp" alt="Giao diện chấm bài thủ công" loading="lazy" width="949" height="525" /></a>
-  <figcaption>Bản thiết kế màn hình chấm bài</figcaption>
-</figure>
-</div>
-<div class="scene">
-<div class="scene__text">
-<h3>Quản trị hệ thống</h3>
-<p>Giáo vụ khoa duyệt giảng viên, tạo lớp và học kỳ, khóa hoặc cấp lại tài khoản, xem tổng quan hệ thống và nhật ký hoạt động.</p>
-</div>
-<figure class="shot">
-  <a href="../assets/uit-sql/mockup-tong-quan-quan-tri.webp" target="_blank" rel="noopener"><img src="../assets/uit-sql/mockup-tong-quan-quan-tri.webp" alt="Tổng quan hệ thống của quản trị viên" loading="lazy" width="802" height="363" /></a>
-  <figcaption>Bản thiết kế màn hình tổng quan</figcaption>
-</figure>
-</div>
-</section>
+    <section class="chapter">
+      <h2>Chuyện trong lúc làm</h2>
+      <p>
+        Nhóm ghi lại mọi lần làm việc với AI trong AI Development Log: nhiệm
+        vụ, công cụ, ngữ cảnh, kết quả, quyết định của nhóm và cách kiểm
+        tra. Nguyên tắc chung là AI chỉ đề xuất, nhóm xem xét và quyết định,
+        có khi từ chối đề xuất của AI hoặc yêu cầu lên kế hoạch trước khi
+        viết mã. Nhóm cũng so sánh hai công cụ AI trên cùng một nhiệm vụ
+        thay đổi bố cục màn hình làm bài.
+      </p>
+    </section>
 
-<section class="chapter">
-<h2>Một bài nộp được chấm thế nào</h2>
-<ol class="step-list">
-            <li>
-              Kiểm tra an toàn câu lệnh: chỉ cho phép SELECT hoặc CTE, chặn các
-              lệnh làm thay đổi dữ liệu.
-            </li>
-            <li>
-              Chạy trên schema và dữ liệu mẫu của đề, trong bảng tạm riêng cho
-              mỗi lượt chạy, với timeout 5 giây.
-            </li>
-            <li>
-              So sánh kết quả với đáp án chuẩn trên từng test case: khớp tên và
-              thứ tự cột, bỏ qua thứ tự dòng.
-            </li>
-            <li>
-              Trả về kết quả Accepted, Partial, Wrong Answer, Runtime Error hoặc
-              Time Limit Exceeded kèm số test case đạt trên tổng số.
-            </li>
-            <li>
-              Tính điểm: Accepted được điểm tối đa, Partial được điểm theo tỉ lệ
-              test case đạt, các trường hợp còn lại 0 điểm. Giảng viên có thể
-              ghi đè bằng điểm chấm tay; điểm tự động vẫn được giữ để đối chiếu.
-            </li>
-          </ol>
-<figure class="shot">
-  <div class="slot" role="img" aria-label="Chưa có ảnh: Ví dụ câu SQL đã nộp và kết quả từng test case"></div>
-  <figcaption>Ví dụ một câu SQL đã nộp và kết quả từng test case</figcaption>
-</figure>
-</section>
+    <details class="dossier">
+      <summary>Hồ sơ dự án</summary>
+      <section>
+        <h2>Mục tiêu và công nghệ</h2>
+        <h3>Mục tiêu</h3>
+        <ul class="plain-list">
+          <li>
+            Xây dựng nền tảng web thực hành SQL có chấm tự động, thực thi lệnh
+            trong môi trường tách biệt và không lưu vết lên dữ liệu gốc, có
+            trợ giảng AI, quản lý lớp thực hành và tổ chức cuộc thi.
+          </li>
+          <li>
+            Hoàn thiện ít nhất một luồng nghiệp vụ khép kín ở quy mô MVP trong
+            3–4 tuần:
+            <em>tạo bài tập → giao bài → làm bài → nộp bài → chấm và xem kết
+              quả</em>.
+          </li>
+          <li>
+            Tích hợp AI vào quá trình phát triển và ghi nhận bằng AI
+            Development Log: cách nhóm tương tác với AI, ra quyết định, kiểm
+            tra và cải tiến kết quả.
+          </li>
+        </ul>
+        <h3>Công nghệ sử dụng</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tầng</th>
+              <th>Công nghệ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Front-end</td>
+              <td>
+                ReactJS, Vite và TypeScript; Tailwind CSS; trình soạn thảo SQL
+                CodeMirror có tô sáng cú pháp.
+              </td>
+            </tr>
+            <tr>
+              <td>Back-end</td>
+              <td>
+                Python với FastAPI (hiệu năng cao, xử lý tốt khi nhiều sinh
+                viên nộp bài cùng lúc); SQLAlchemy và pyodbc để kết nối cơ sở
+                dữ liệu.
+              </td>
+            </tr>
+            <tr>
+              <td>Cơ sở dữ liệu</td>
+              <td>
+                Microsoft SQL Server, vừa lưu thông tin hệ thống, vừa là môi
+                trường cách ly thực thi và chấm điểm câu lệnh T-SQL của sinh
+                viên.
+              </td>
+            </tr>
+            <tr>
+              <td>Trợ giảng AI</td>
+              <td>
+                Google Gemini API tích hợp ở máy chủ, nhận ngữ cảnh đề bài và
+                lỗi hiện tại.
+              </td>
+            </tr>
+            <tr>
+              <td>Triển khai</td>
+              <td>
+                Front-end chạy trên Vercel; mã nguồn quản lý trên GitHub.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-<section class="chapter">
-<h2>Chuyện trong lúc làm</h2>
-<p>
-            Nhóm ghi lại mọi lần làm việc với AI trong AI Development Log: nhiệm
-            vụ, công cụ, ngữ cảnh, kết quả, quyết định của nhóm và cách kiểm
-            tra. Nguyên tắc chung là AI chỉ đề xuất, nhóm xem xét và quyết định,
-            có khi từ chối đề xuất của AI hoặc yêu cầu lên kế hoạch trước khi
-            viết mã. Nhóm cũng so sánh hai công cụ AI trên cùng một nhiệm vụ
-            thay đổi bố cục màn hình làm bài.
-          </p>
-</section>
+      <section id="dieu-le">
+        <h2>Bản điều lệ &amp; Thỏa thuận làm việc</h2>
+        <p>
+          UIT-SQL là bản MVP, từ đó nhóm phát triển tiếp dự án chính iSQL
+          (ca thi, mã đề, giám sát trang thi, phúc khảo, thống kê điểm). Project Charter và Statement of Work dưới đây
+          được
+          lập cho iSQL và là khung làm việc chung của nhóm.
+        </p>
 
-      <details class="dossier">
-        <summary>Hồ sơ dự án</summary>
-<section>
-<h2>Mục tiêu và công nghệ</h2>
-<h3>Mục tiêu</h3>
-          <ul class="plain-list">
-            <li>
-              Xây dựng nền tảng web thực hành SQL có chấm tự động, thực thi lệnh
-              trong môi trường tách biệt và không lưu vết lên dữ liệu gốc, có
-              trợ giảng AI, quản lý lớp thực hành và tổ chức cuộc thi.
-            </li>
-            <li>
-              Hoàn thiện ít nhất một luồng nghiệp vụ khép kín ở quy mô MVP trong
-              3–4 tuần:
-              <em
-                >tạo bài tập → giao bài → làm bài → nộp bài → chấm và xem kết
-                quả</em
-              >.
-            </li>
-            <li>
-              Tích hợp AI vào quá trình phát triển và ghi nhận bằng AI
-              Development Log: cách nhóm tương tác với AI, ra quyết định, kiểm
-              tra và cải tiến kết quả.
-            </li>
-          </ul>
-<h3>Công nghệ sử dụng</h3>
-<table class="data-table">
-            <thead>
-              <tr>
-                <th>Tầng</th>
-                <th>Công nghệ</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Front-end</td>
-                <td>
-                  ReactJS, Vite và TypeScript; Tailwind CSS; trình soạn thảo SQL
-                  CodeMirror có tô sáng cú pháp.
-                </td>
-              </tr>
-              <tr>
-                <td>Back-end</td>
-                <td>
-                  Python với FastAPI (hiệu năng cao, xử lý tốt khi nhiều sinh
-                  viên nộp bài cùng lúc); SQLAlchemy và pyodbc để kết nối cơ sở
-                  dữ liệu.
-                </td>
-              </tr>
-              <tr>
-                <td>Cơ sở dữ liệu</td>
-                <td>
-                  Microsoft SQL Server, vừa lưu thông tin hệ thống, vừa là môi
-                  trường cách ly thực thi và chấm điểm câu lệnh T-SQL của sinh
-                  viên.
-                </td>
-              </tr>
-              <tr>
-                <td>Trợ giảng AI</td>
-                <td>
-                  Google Gemini API tích hợp ở máy chủ, nhận ngữ cảnh đề bài và
-                  lỗi hiện tại.
-                </td>
-              </tr>
-              <tr>
-                <td>Triển khai</td>
-                <td>
-                  Front-end chạy trên Vercel; mã nguồn quản lý trên GitHub.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-</section>
+        <table class="kv-table">
+          <tbody>
+            <tr>
+              <th scope="row">Tên dự án</th>
+              <td>
+                Phát triển website hỗ trợ tổ chức thực hành, kiểm tra và đánh
+                giá kỹ năng SQL (iSQL)
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Mã số dự án</th>
+              <td>IS207R11-ISQL</td>
+            </tr>
+            <tr>
+              <th scope="row">Quản lý dự án</th>
+              <td>Trần Huỳnh Gia Khang</td>
+            </tr>
+            <tr>
+              <th scope="row">Đại diện giảng viên duyệt</th>
+              <td>Thầy Tạ Việt Phương (bộ môn Cơ sở dữ liệu, UIT)</td>
+            </tr>
+            <tr>
+              <th scope="row">Thời gian</th>
+              <td>11/09/2026 – 25/10/2026 (khoảng 6 tuần)</td>
+            </tr>
+            <tr>
+              <th scope="row">Phiên bản tài liệu</th>
+              <td>
+                Project Charter 0.1 và Statement of Work 0.0.0, cập nhật 30/11/2026
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
-<section id="dieu-le">
-          <h2>Bản điều lệ &amp; Thỏa thuận làm việc</h2>
-          <p>
-            UIT-SQL là bản MVP, từ đó nhóm phát triển tiếp dự án chính iSQL
-            (ca thi, mã đề, giám sát trang thi, phúc khảo, thống kê điểm). Project Charter và Statement of Work dưới đây được
-            lập cho iSQL và là khung làm việc chung của nhóm.
-          </p>
+        <h3>Cột mốc của mini project</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng mục</th>
+              <th>Hoàn thành</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Xác định vấn đề và yêu cầu</td>
+              <td>13/09/2026</td>
+            </tr>
+            <tr>
+              <td>Thiết kế hệ thống</td>
+              <td>17/09/2026</td>
+            </tr>
+            <tr>
+              <td>Thiết kế UI/UX và lập trình Back-end</td>
+              <td>27/09/2026</td>
+            </tr>
+            <tr>
+              <td>Kiểm thử và rà soát</td>
+              <td>01/10/2026</td>
+            </tr>
+            <tr>
+              <td>Triển khai (deploy), làm slide và trình bày</td>
+              <td>03/10/2026</td>
+            </tr>
+            <tr>
+              <td>Viết báo cáo</td>
+              <td>25/10/2026</td>
+            </tr>
+          </tbody>
+        </table>
 
-          <table class="kv-table">
-            <tbody>
-              <tr>
-                <th scope="row">Tên dự án</th>
-                <td>
-                  Phát triển website hỗ trợ tổ chức thực hành, kiểm tra và đánh
-                  giá kỹ năng SQL (iSQL)
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Mã số dự án</th>
-                <td>IS207R11-ISQL</td>
-              </tr>
-              <tr>
-                <th scope="row">Quản lý dự án</th>
-                <td>Trần Huỳnh Gia Khang</td>
-              </tr>
-              <tr>
-                <th scope="row">Đại diện giảng viên duyệt</th>
-                <td>Thầy Tạ Việt Phương (bộ môn Cơ sở dữ liệu, UIT)</td>
-              </tr>
-              <tr>
-                <th scope="row">Thời gian</th>
-                <td>11/09/2026 – 25/10/2026 (khoảng 6 tuần)</td>
-              </tr>
-              <tr>
-                <th scope="row">Phiên bản tài liệu</th>
-                <td>
-                  Project Charter 0.1 và Statement of Work 0.0.0, cập nhật 30/11/2026
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <h3>Cơ cấu tổ chức</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Thành viên</th>
+              <th>Vị trí</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Trần Huỳnh Gia Khang</td>
+              <td>Project Manager / DevOps</td>
+            </tr>
+            <tr>
+              <td>Bành Xuân Phúc, Lâm Nguyên Phát, Lê Quốc Kiệt</td>
+              <td>Backend Developer</td>
+            </tr>
+            <tr>
+              <td>Lai Mộc Huy</td>
+              <td>Frontend Developer</td>
+            </tr>
+            <tr>
+              <td>Sơn Nguyễn Kỳ Duyên, Nguyễn Thành Đức</td>
+              <td>Business Analyst</td>
+            </tr>
+            <tr>
+              <td>Huỳnh Đức Dũng</td>
+              <td>Tester</td>
+            </tr>
+          </tbody>
+        </table>
 
-          <h3>Cột mốc của mini project</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Hạng mục</th>
-                <th>Hoàn thành</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Xác định vấn đề và yêu cầu</td><td>13/09/2026</td></tr>
-              <tr><td>Thiết kế hệ thống</td><td>17/09/2026</td></tr>
-              <tr><td>Thiết kế UI/UX và lập trình Back-end</td><td>27/09/2026</td></tr>
-              <tr><td>Kiểm thử và rà soát</td><td>01/10/2026</td></tr>
-              <tr><td>Triển khai (deploy), làm slide và trình bày</td><td>03/10/2026</td></tr>
-              <tr><td>Viết báo cáo</td><td>25/10/2026</td></tr>
-            </tbody>
-          </table>
+        <h3>Thỏa thuận làm việc</h3>
+        <ul class="plain-list">
+          <li>
+            <strong>Chi phí.</strong> Đồ án môn học nên không tính nhân công.
+            Theo kế hoạch cho iSQL, hạ tầng dùng tín dụng Azure for Students;
+            tiền mặt chủ yếu là tên miền, khoảng 50.000 VNĐ, chia đều 8 thành
+            viên (khoảng 6.250 VNĐ/người).
+          </li>
+          <li>
+            <strong>Thay đổi yêu cầu.</strong> Yêu cầu ngoài phạm vi đã thống
+            nhất phải lập thành Change Request, đánh giá tác động về thời gian
+            và công sức, và được cả hai bên đồng thuận.
+          </li>
+          <li>
+            <strong>Giao tiếp.</strong> Họp nhóm hằng tuần, trao đổi với giảng
+            viên 2 tuần một lần; dùng Zalo, Notion và GitHub.
+          </li>
+          <li>
+            <strong>Chất lượng.</strong> Mã nguồn quản lý trên Git và được
+            review trước khi gộp; công việc theo dõi trên Notion theo trạng
+            thái; mỗi hạng mục có người phụ trách và người kiểm tra.
+          </li>
+          <li>
+            <strong>Bảo mật.</strong> Đề thi, đáp án chuẩn, bộ kiểm thử ẩn,
+            danh sách sinh viên và điểm số không được chia sẻ ngoài mục đích
+            học phần; dữ liệu thật không đưa vào công cụ AI công khai.
+          </li>
+        </ul>
 
-          <h3>Cơ cấu tổ chức</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Thành viên</th>
-                <th>Vị trí</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Trần Huỳnh Gia Khang</td>
-                <td>Project Manager / DevOps</td>
-              </tr>
-              <tr>
-                <td>Bành Xuân Phúc, Lâm Nguyên Phát, Lê Quốc Kiệt</td>
-                <td>Backend Developer</td>
-              </tr>
-              <tr>
-                <td>Lai Mộc Huy</td>
-                <td>Frontend Developer</td>
-              </tr>
-              <tr>
-                <td>Sơn Nguyễn Kỳ Duyên, Nguyễn Thành Đức</td>
-                <td>Business Analyst</td>
-              </tr>
-              <tr>
-                <td>Huỳnh Đức Dũng</td>
-                <td>Tester</td>
-              </tr>
-            </tbody>
-          </table>
+        <h3>Rủi ro chính</h3>
+        <ul class="plain-list">
+          <li>
+            Yêu cầu chưa chốt hoặc thay đổi (quy trình phúc khảo, cách hiển
+            thị điểm).
+          </li>
+          <li>Chậm tiến độ vì thành viên song song nhiều học phần.</li>
+          <li>Quá tải khi nhiều lớp thi hoặc nộp bài cùng lúc.</li>
+          <li>
+            Sinh viên chạy lệnh nguy hiểm hoặc truy cập dữ liệu của nhau.
+          </li>
+          <li>Mất bài khi mất kết nối; chấm sai do đáp án chuẩn có lỗi.</li>
+        </ul>
+      </section>
 
-          <h3>Thỏa thuận làm việc</h3>
-          <ul class="plain-list">
-            <li>
-              <strong>Chi phí.</strong> Đồ án môn học nên không tính nhân công.
-              Theo kế hoạch cho iSQL, hạ tầng dùng tín dụng Azure for Students;
-              tiền mặt chủ yếu là tên miền, khoảng 50.000 VNĐ, chia đều 8 thành
-              viên (khoảng 6.250 VNĐ/người).
-            </li>
-            <li>
-              <strong>Thay đổi yêu cầu.</strong> Yêu cầu ngoài phạm vi đã thống
-              nhất phải lập thành Change Request, đánh giá tác động về thời gian
-              và công sức, và được cả hai bên đồng thuận.
-            </li>
-            <li>
-              <strong>Giao tiếp.</strong> Họp nhóm hằng tuần, trao đổi với giảng
-              viên 2 tuần một lần; dùng Zalo, Notion và GitHub.
-            </li>
-            <li>
-              <strong>Chất lượng.</strong> Mã nguồn quản lý trên Git và được
-              review trước khi gộp; công việc theo dõi trên Notion theo trạng
-              thái; mỗi hạng mục có người phụ trách và người kiểm tra.
-            </li>
-            <li>
-              <strong>Bảo mật.</strong> Đề thi, đáp án chuẩn, bộ kiểm thử ẩn,
-              danh sách sinh viên và điểm số không được chia sẻ ngoài mục đích
-              học phần; dữ liệu thật không đưa vào công cụ AI công khai.
-            </li>
-          </ul>
+      <section id="pham-vi">
+        <h2>Phạm vi</h2>
+        <p>
+          Hệ thống phục vụ ba nhóm người dùng (quản trị viên, giảng viên, sinh
+          viên), hỗ trợ cơ sở dữ liệu Microsoft SQL Server và chạy trên nền
+          tảng Web. Các tính năng đã có:
+        </p>
+        <ul class="plain-list">
+          <li>Đăng ký, đăng nhập bằng JWT; phân quyền theo vai trò, kiểm tra ở máy chủ.</li>
+          <li>Giảng viên tạo và quản lý kho bài tập (schema, dữ liệu mẫu, test case, đáp án chuẩn; Private hoặc Public).
+          </li>
+          <li>Quản lý lớp học và thành viên lớp; giao Assignment và tạo Contest có thời gian mở, đóng.</li>
+          <li>Sinh viên luyện tập tự do (Practice) với tìm kiếm, lọc và đánh dấu yêu thích.</li>
+          <li>Làm bài trên trình soạn thảo SQL có tô màu cú pháp: chạy thử, nộp bài và chấm tự động.</li>
+          <li>Lịch sử nộp bài; giảng viên xem kết quả, chấm thủ công và nhận xét, sinh viên nhận thông báo.</li>
+          <li>Bảng xếp hạng Contest; trang cá nhân với biểu đồ hoạt động và chuỗi ngày học; giao diện sáng/tối và đồng
+            hồ đếm ngược.</li>
+          <li>Trợ giảng AI gợi ý hướng làm bài, không đưa đáp án; giảng viên có thể tắt theo từng bài.</li>
+          <li>Quản trị viên duyệt giảng viên, quản lý tài khoản, lớp học, xem tổng quan hệ thống và nhật ký hoạt động.
+          </li>
+        </ul>
+      </section>
 
-          <h3>Rủi ro chính</h3>
-          <ul class="plain-list">
-            <li>
-              Yêu cầu chưa chốt hoặc thay đổi (quy trình phúc khảo, cách hiển
-              thị điểm).
-            </li>
-            <li>Chậm tiến độ vì thành viên song song nhiều học phần.</li>
-            <li>Quá tải khi nhiều lớp thi hoặc nộp bài cùng lúc.</li>
-            <li>
-              Sinh viên chạy lệnh nguy hiểm hoặc truy cập dữ liệu của nhau.
-            </li>
-            <li>Mất bài khi mất kết nối; chấm sai do đáp án chuẩn có lỗi.</li>
-          </ul>
-        </section>
+      <section id="danh-gia">
+        <h2>Đánh giá đóng góp thành viên</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Thành viên</th>
+              <th>Nhiệm vụ chính</th>
+              <th>Tỷ lệ đóng góp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Trần Huỳnh Gia Khang</td>
+              <td>Thiết kế hệ thống, lập trình Back-end, AI Dev Log</td>
+              <td>12,5%</td>
+            </tr>
+            <tr>
+              <td>Bành Xuân Phúc</td>
+              <td>Deploy hệ thống, làm slide và trình bày, AI Dev Log</td>
+              <td>12,5%</td>
+            </tr>
+            <tr>
+              <td>Lâm Nguyên Phát</td>
+              <td>Deploy hệ thống, AI Dev Log</td>
+              <td>12,5%</td>
+            </tr>
+            <tr>
+              <td>Lê Quốc Kiệt</td>
+              <td>Viết báo cáo, AI Dev Log</td>
+              <td>12,5%</td>
+            </tr>
+            <tr>
+              <td>Lai Mộc Huy</td>
+              <td>Thiết kế UI/UX, AI Dev Log</td>
+              <td>12,5%</td>
+            </tr>
+            <tr>
+              <td>Sơn Nguyễn Kỳ Duyên</td>
+              <td>Xác định vấn đề, làm slide và trình bày, AI Dev Log</td>
+              <td>12,5%</td>
+            </tr>
+            <tr>
+              <td>Nguyễn Thành Đức</td>
+              <td>Xác định yêu cầu, làm slide và trình bày, AI Dev Log</td>
+              <td>12,5%</td>
+            </tr>
+            <tr>
+              <td>Huỳnh Đức Dũng</td>
+              <td>Kiểm thử và rà soát, AI Dev Log</td>
+              <td>12,5%</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </details>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"
+    integrity="sha384-L4eWrYFdqQ+LoGA0MMuqLqzV13x7SKkQaqacy4MED8e815dS37tTKlO/6xBEUpZW"
+    crossorigin="anonymous"></script>
+  <script defer src="../js/book.js"></script>
+</body>
 
-<section id="pham-vi">
-          <h2>Phạm vi</h2>
-          <p>
-            Hệ thống phục vụ ba nhóm người dùng (quản trị viên, giảng viên, sinh
-            viên), hỗ trợ cơ sở dữ liệu Microsoft SQL Server và chạy trên nền
-            tảng Web. Các tính năng đã có:
-          </p>
-          <ul class="plain-list">
-            <li>Đăng ký, đăng nhập bằng JWT; phân quyền theo vai trò, kiểm tra ở máy chủ.</li>
-            <li>Giảng viên tạo và quản lý kho bài tập (schema, dữ liệu mẫu, test case, đáp án chuẩn; Private hoặc Public).</li>
-            <li>Quản lý lớp học và thành viên lớp; giao Assignment và tạo Contest có thời gian mở, đóng.</li>
-            <li>Sinh viên luyện tập tự do (Practice) với tìm kiếm, lọc và đánh dấu yêu thích.</li>
-            <li>Làm bài trên trình soạn thảo SQL có tô màu cú pháp: chạy thử, nộp bài và chấm tự động.</li>
-            <li>Lịch sử nộp bài; giảng viên xem kết quả, chấm thủ công và nhận xét, sinh viên nhận thông báo.</li>
-            <li>Bảng xếp hạng Contest; trang cá nhân với biểu đồ hoạt động và chuỗi ngày học; giao diện sáng/tối và đồng hồ đếm ngược.</li>
-            <li>Trợ giảng AI gợi ý hướng làm bài, không đưa đáp án; giảng viên có thể tắt theo từng bài.</li>
-            <li>Quản trị viên duyệt giảng viên, quản lý tài khoản, lớp học, xem tổng quan hệ thống và nhật ký hoạt động.</li>
-          </ul>
-        </section>
-
-<section id="danh-gia">
-          <h2>Đánh giá đóng góp thành viên</h2>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Thành viên</th>
-                <th>Nhiệm vụ chính</th>
-                <th>Tỷ lệ đóng góp</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Trần Huỳnh Gia Khang</td>
-                <td>Thiết kế hệ thống, lập trình Back-end, AI Dev Log</td>
-                <td>12,5%</td>
-              </tr>
-              <tr>
-                <td>Bành Xuân Phúc</td>
-                <td>Deploy hệ thống, làm slide và trình bày, AI Dev Log</td>
-                <td>12,5%</td>
-              </tr>
-              <tr>
-                <td>Lâm Nguyên Phát</td>
-                <td>Deploy hệ thống, AI Dev Log</td>
-                <td>12,5%</td>
-              </tr>
-              <tr>
-                <td>Lê Quốc Kiệt</td>
-                <td>Viết báo cáo, AI Dev Log</td>
-                <td>12,5%</td>
-              </tr>
-              <tr>
-                <td>Lai Mộc Huy</td>
-                <td>Thiết kế UI/UX, AI Dev Log</td>
-                <td>12,5%</td>
-              </tr>
-              <tr>
-                <td>Sơn Nguyễn Kỳ Duyên</td>
-                <td>Xác định vấn đề, làm slide và trình bày, AI Dev Log</td>
-                <td>12,5%</td>
-              </tr>
-              <tr>
-                <td>Nguyễn Thành Đức</td>
-                <td>Xác định yêu cầu, làm slide và trình bày, AI Dev Log</td>
-                <td>12,5%</td>
-              </tr>
-              <tr>
-                <td>Huỳnh Đức Dũng</td>
-                <td>Kiểm thử và rà soát, AI Dev Log</td>
-                <td>12,5%</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-      </details>
-    </main>
-    <script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" integrity="sha384-L4eWrYFdqQ+LoGA0MMuqLqzV13x7SKkQaqacy4MED8e815dS37tTKlO/6xBEUpZW" crossorigin="anonymous"></script>
-    <script defer src="../js/book.js"></script>
-  </body>
 </html>

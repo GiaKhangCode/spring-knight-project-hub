@@ -87,7 +87,7 @@
     "hoi-ky-si": {
       kicker: "Quyển III · Biên niên nhóm",
       title: "Hội kỵ sĩ",
-      pages: "10 trang",
+      pages: "12 trang",
       year: "2026",
       source: "8 Thành Viên · UIT",
       href: "projects/hoi-ky-si.html",

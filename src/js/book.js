@@ -285,6 +285,35 @@
       }
     });
 
+    // Cho phép nhấn trực tiếp vào liên kết nội bộ (#id hoặc #trang-N) trong trang sách (vd: trang Mục lục)
+    ['mousedown', 'pointerdown', 'touchstart'].forEach((evt) => {
+      root.addEventListener(
+        evt,
+        (event) => {
+          if (event.target.closest('a[href^="#"]')) {
+            event.stopPropagation();
+          }
+        },
+        true
+      );
+    });
+
+    root.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute('href').slice(1);
+      if (!hash) return;
+      let targetIndex = null;
+      const match = hash.match(/^trang-(\d+)$/);
+      if (match) targetIndex = Number(match[1]) - 1;
+      else if (anchors.has(hash)) targetIndex = anchors.get(hash);
+      if (targetIndex === null) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setTocOpen(false);
+      goToPage(targetIndex);
+    });
+
     tocToggle.addEventListener('click', (event) => {
       event.stopPropagation();
       setTocOpen(tocPopover.dataset.open !== 'true');

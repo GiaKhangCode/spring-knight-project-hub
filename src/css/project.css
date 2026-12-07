@@ -832,7 +832,91 @@ td {
   }
 }
 
-/* Trang của từng thành viên trong sách Hội kỵ sĩ */
+/* Trang của từng thành viên và trang mục lục trong sách Hội kỵ sĩ */
+.directory__quote {
+  font-style: italic;
+  color: var(--color-muted);
+  border-left: 2px solid var(--color-gold);
+  padding-left: 0.85em;
+  margin-bottom: 1em;
+}
+
+.member-directory {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.member-directory li {
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+}
+
+.member-directory li:last-child {
+  border-bottom: 0;
+}
+
+.member-directory a {
+  display: grid;
+  grid-template-columns: 2em 1fr auto;
+  align-items: baseline;
+  gap: 0.45em;
+  padding: 0.42em 0.3em;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.member-directory a:hover {
+  background: rgba(195, 164, 123, 0.22);
+  color: var(--color-accent);
+}
+
+.member-directory__num {
+  font-size: 0.8em;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.member-directory__info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.member-directory__info strong {
+  font-size: 0.96em;
+  font-weight: 700;
+  color: inherit;
+}
+
+.member-directory__info small {
+  font-size: 0.78em;
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.member-directory__page {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sheet .directory__quote {
+  font-size: 0.9em;
+  line-height: 1.45;
+  margin-bottom: 0.75em;
+  text-align: left;
+}
+
+.sheet .member-directory a {
+  padding: 0.34em 0.28em;
+}
+
 .member__role {
   font-weight: 700;
   font-style: italic;
@@ -848,6 +932,17 @@ td {
   aspect-ratio: 3 / 4;
 }
 
+.portrait img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 4px;
+}
+
+.portrait img.portrait__img--top {
+  object-position: center 14%;
+}
+
 .sheet .member__role {
   color: var(--color-accent);
   text-align: center;
@@ -860,6 +955,6 @@ td {
 }
 
 .sheet .portrait {
-  width: 44%;
-  margin: 0.75em auto 1.2em;
+  width: 50%;
+  margin: 0.7em auto 1.1em;
 }
